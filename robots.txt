@@ -1,5 +1,5 @@
 # GV청소년선교회 — https://gvmission.org/
-# 도메인(gvmission.or.kr) 연결 시 아래 주소만 바꾸면 됩니다.
+# 모든 주소는 https://gvmission.org 기준입니다.
 
 User-agent: *
 Allow: /

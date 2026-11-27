@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- GV청소년선교회 사이트맵. 도메인(gvmission.or.kr) 연결 시 loc 값만 바꾸면 됩니다. -->
+<!-- GV청소년선교회 사이트맵. 모든 loc은 https://gvmission.org 기준입니다. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gvmission.org/</loc>
