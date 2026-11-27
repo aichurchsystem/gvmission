@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- ==========================================================================
+     공지사항 — 선교회 안내·일정·접수 소식
+     ※ 공지 내용은 assets/notices.js 의 GV_NOTICES 배열 하나로 관리합니다.
+       (목록·펼침 본문·안내 페이지 링크가 모두 그 데이터에서 나옵니다.)
+     ========================================================================== -->
+<title>공지사항 | GV청소년선교회</title>
+<meta name="description" content="GV청소년선교회 공지사항. 제46차 청소년 바이블컨퍼런스(2027. 1. 14–16, 가평 승동기도원) 참가 안내와 비전컨퍼런스 일정·포스터 준비 소식을 모아 둡니다." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="GV청소년선교회" />
+<link rel="canonical" href="https://gvmission.org/notices.html" />
+<meta name="theme-color" content="#0a1f44" />
+<!-- 홈 화면에 앱처럼 설치 (웹 앱 매니페스트) -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="GV청소년" />
+
+<!-- 공유 카드 (Open Graph / X) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GV청소년선교회" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://gvmission.org/notices.html" />
+<meta property="og:title" content="공지사항 | GV청소년선교회" />
+<meta property="og:description" content="제46차 청소년 바이블컨퍼런스 참가 안내(2027. 1. 14–16, 승동기도원)와 비전컨퍼런스 준비 소식." />
+<meta property="og:image" content="https://gvmission.org/assets/og-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="GV청소년선교회 — 청소년 뉴스·정책·혜택을 한곳에" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="공지사항 | GV청소년선교회" />
+<meta name="twitter:description" content="제46차 청소년 바이블컨퍼런스 참가 안내와 비전컨퍼런스 준비 소식." />
+<meta name="twitter:image" content="https://gvmission.org/assets/og-card.jpg" />
+<meta name="twitter:image:alt" content="제46차 청소년 바이블컨퍼런스 포스터" />
+
+<!-- 구조화 데이터: 공지 목록 + 이동 경로 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://gvmission.org/notices.html#page",
+      "url": "https://gvmission.org/notices.html",
+      "name": "공지사항",
+      "description": "GV청소년선교회의 안내·일정·접수 소식을 모은 공지사항 목록.",
+      "inLanguage": "ko",
+      "isPartOf": { "@id": "https://gvmission.org/#website" },
+      "publisher": { "@id": "https://gvmission.org/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "GV청소년선교회", "item": "https://gvmission.org/" },
+        { "@type": "ListItem", "position": 2, "name": "공지사항", "item": "https://gvmission.org/notices.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon-180.png" />
+<link rel="stylesheet" href="assets/styles.css?v=20261125c" />
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <!-- 공지 줄 — 배지를 포함한 문구 영역은 공지사항 목록(notices.html), '안내 보기 →'는 그 공지의 안내 페이지로 갑니다.
+         두 링크를 형제로 두어 링크 안에 링크가 겹치지 않습니다.
+         공지가 여러 건이 되면 이 자리에 공지 목록(assets/notices.js)을 두고 한 건씩 돌리면 됩니다. -->
+    <div class="topbar__notice">
+      <a class="topbar__notice-link" href="notices.html" title="공지사항 전체 보기" aria-current="page">
+        <span class="topbar__label">기관 공지</span>
+        <span class="topbar__text"><span class="topbar__full"><strong>제46차 청소년 바이블컨퍼런스</strong> 참가 안내 · 2027. 1. 14(목)–16(토) · 승동기도원</span><span class="topbar__mini">제46차 바이블컨퍼런스 · 2027.1.14–16</span></span>
+      </a>
+      <a class="topbar__link" href="bible-conference-brochure.html">안내 보기 →</a>
+    </div>
+    <div class="topbar__right">
+      <a class="topbar__tel" href="tel:024291318"><span class="topbar__tel-label">대표전화 </span>02-429-1318</a>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <a class="topbar__mail" href="mailto:aichurchsystem@gmail.com">aichurchsystem@gmail.com</a>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <div class="topbar__sns" aria-label="공식 SNS">
+        <a href="https://www.facebook.com/gv1318" target="_blank" rel="noopener noreferrer" aria-label="페이스북 (새 창)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.2 2.2H8.9C7.2 2.2 6.2 3.2 6.2 4.9v1.3H4.8v2.1h1.4v5.5h2.2V8.3h1.6l.3-2.1H8.4V5c0-.6.2-.8.8-.8h1V2.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://www.instagram.com/gv_youthmission" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 (새 창)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3.4" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2.7" stroke="currentColor" stroke-width="1.3"/><circle cx="11.5" cy="4.6" r=".85" fill="currentColor"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@GVPastor" target="_blank" rel="noopener noreferrer" aria-label="유튜브 (새 창)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.6" y="3.6" width="12.8" height="8.8" rx="2.6" stroke="currentColor" stroke-width="1.3"/><path d="M6.7 6.2 10.1 8l-3.4 1.8V6.2Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="GV청소년선교회 홈">
+      <img class="brand__logo" src="assets/logo/logo.png" alt="GV청소년선교회" width="757" height="185" />
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul class="nav__list">
+        <li class="nav__item" data-dropdown>
+          <button class="nav__link" type="button" aria-expanded="false" aria-haspopup="true">
+            청소년 소식 <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown">
+            <a href="archive.html"><span class="num">全</span> 청소년 정보 아카이브</a>
+            <a href="archive.html?cat=news">국내·해외 청소년 뉴스</a>
+            <a href="archive.html?cat=paper">청소년 신문기사</a>
+            <a href="archive.html?cat=policy">한국 청소년정책</a>
+            <a href="archive.html?cat=benefit">정부혜택·지원</a>
+            <a href="archive.html?cat=edu">교육부·수능 소식</a>
+          </div>
+        </li>
+        <li class="nav__item" data-dropdown>
+          <button class="nav__link" type="button" aria-expanded="false" aria-haspopup="true">
+            사역 안내 <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown">
+            <a href="index.html#ministry-1"><span class="num">1</span> 동아리사역</a>
+            <a href="index.html#ministry-2"><span class="num">2</span> 캠프사역</a>
+            <a href="index.html#ministry-3"><span class="num">3</span> 상담사역</a>
+            <a href="index.html#ministry-4"><span class="num">4</span> 강의사역</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="education.html">교육 사역</a></li>
+        <li class="nav__item"><a class="nav__link" href="bible-conference-brochure.html">바이블컨퍼런스</a></li>
+        <li class="nav__item"><a class="nav__link" href="vision-conference.html">비전컨퍼런스</a></li>
+        <li class="nav__item" data-dropdown>
+          <button class="nav__link is-current" type="button" aria-expanded="false" aria-haspopup="true">
+            선교회 소개 <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown">
+            <a href="notices.html" aria-current="page">공지사항</a>
+            <a href="about-pastor.html">대표 소개·약력</a>
+            <a href="press.html">언론 보도</a>
+            <a href="index.html#history">연혁</a>
+            <a href="index.html#worship">정기예배</a>
+            <a href="index.html#staff">섬기는사람</a>
+            <a href="index.html#location">찾아오는길</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#contact">문의</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn" href="archive.html" aria-label="청소년 정보 아카이브에서 검색">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.2" stroke="currentColor" stroke-width="1.7"/><path d="M13.6 13.6 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </a>
+      <a class="icon-btn icon-btn--tel" href="tel:024291318" aria-label="전화 02-429-1318">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.4 3.4h3l1.4 3.4-1.9 1.4a10 10 0 0 0 4.9 4.9l1.4-1.9 3.4 1.4v3c0 .9-.7 1.6-1.6 1.5C8.6 16.4 3.6 11.4 2.9 5c-.1-.9.6-1.6 1.5-1.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="header-tel" href="tel:024291318"><span>대표전화</span><b>02-429-1318</b></a>
+      <a class="header-conf" href="bible-conference-brochure.html">바이블 컨퍼런스</a>
+      <a class="header-conf" href="vision-conference.html">비전 컨퍼런스</a>
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu__brand">
+    <img src="assets/logo/logo.png" alt="GV청소년선교회" width="757" height="185" />
+  </div>
+  <div class="mobile-group">
+    <button class="mobile-group__title" type="button" aria-expanded="false">
+      청소년 소식 <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="mobile-group__body">
+      <a href="archive.html">청소년 정보 아카이브</a>
+      <a href="archive.html?cat=news">국내·해외 청소년 뉴스</a>
+      <a href="archive.html?cat=paper">청소년 신문기사</a>
+      <a href="archive.html?cat=policy">한국 청소년정책</a>
+      <a href="archive.html?cat=benefit">정부혜택·지원</a>
+      <a href="archive.html?cat=edu">교육부·수능 소식</a>
+    </div>
+  </div>
+  <div class="mobile-group">
+    <button class="mobile-group__title" type="button" aria-expanded="false">
+      사역 안내 <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="mobile-group__body">
+      <a href="education.html">교육 사역 <span class="dim">· 예방교육 현장</span></a>
+      <a href="index.html#ministry-1">1. 동아리사역</a>
+      <a href="index.html#ministry-2">2. 캠프사역</a>
+      <a href="index.html#ministry-3">3. 상담사역</a>
+      <a href="index.html#ministry-4">4. 강의사역</a>
+    </div>
+  </div>
+  <div class="mobile-group">
+    <button class="mobile-group__title" type="button" aria-expanded="false">
+      컨퍼런스 <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="mobile-group__body">
+      <a href="bible-conference-brochure.html">바이블컨퍼런스 <span class="dim">· 제46차 2027.1.14–16</span></a>
+      <a href="vision-conference.html">비전컨퍼런스 <span class="dim">· 일정 준비 중</span></a>
+    </div>
+  </div>
+  <div class="mobile-group is-open">
+    <button class="mobile-group__title" type="button" aria-expanded="true">
+      선교회 소개 <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="mobile-group__body">
+      <a href="notices.html" aria-current="page">공지사항</a>
+      <a href="about-pastor.html">대표 소개·약력</a>
+      <a href="press.html">언론 보도</a>
+      <a href="index.html#history">연혁</a>
+      <a href="index.html#worship">정기예배</a>
+      <a href="index.html#staff">섬기는사람 <span class="dim">· 명단 확인 중</span></a>
+      <a href="index.html#location">찾아오는길</a>
+    </div>
+  </div>
+  <div class="mobile-group">
+    <button class="mobile-group__title" type="button" aria-expanded="false">
+      문의 <span class="caret" aria-hidden="true"></span>
+    </button>
+    <div class="mobile-group__body">
+      <a href="index.html#contact">강의·상담 문의</a>
+    </div>
+  </div>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--navy" href="tel:01053283683">직통 010-5328-3683</a>
+    <a class="btn btn--outline" href="mailto:pjy53283683@gmail.com">이메일 보내기</a>
+  </div>
+  <p class="mobile-menu__info">
+    대한예수교장로회 글로벌비전교회 담임목사<br />
+    (05048) 서울특별시 광진구 구의강변로3가길 33, 2층
+  </p>
+</div>
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ============================ 공지사항 머리 ============================ -->
+  <section class="arc-hero" aria-labelledby="noticeTitle">
+    <div class="container">
+      <p class="eyebrow">Notices</p>
+      <h1 id="noticeTitle">공지사항</h1>
+      <p class="arc-hero__desc">
+        선교회의 안내와 일정, 접수 소식을 이 자리에 모아 둡니다.
+        공지를 누르면 내용이 펼쳐지고, 각 공지에서 해당 안내·신청 페이지로 바로 이어집니다.
+      </p>
+      <p class="arc-hero__meta">
+        <span>현재 등록된 공지 <b id="noticeCount">2</b>건</span>
+        <span class="dotsep" aria-hidden="true"></span>
+        <span>2026. 11. 23 기준</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 공지 목록 ============================ -->
+  <section class="section arc-body" id="noticeRoot" aria-labelledby="noticeListTitle">
+    <div class="container">
+      <h2 id="noticeListTitle" class="visually-hidden">공지 목록</h2>
+
+      <div class="notice-list" id="noticeList"><!-- assets/notices.js + app.js 가 채웁니다 --></div>
+
+      <noscript>
+        <div class="notice-list">
+          <article class="notice-card">
+            <p class="notice-card__meta"><span class="chip">컨퍼런스</span> <time datetime="2027-01-14">2027. 1. 14(목)–16(토)</time></p>
+            <h3 class="notice-card__title">제46차 청소년 바이블컨퍼런스 참가 안내</h3>
+            <p class="notice-card__lead">2027년 1월 14일(목)부터 16일(토)까지 2박 3일, 가평 승동기도원에서 열립니다. 회비 90,000원(포스터 표기).</p>
+            <p class="notice-card__lead">참가 신청서는 준비 중이며, <a href="bible-conference-brochure.html">바이블컨퍼런스 안내 페이지</a>에서 확인하실 수 있습니다. 문의 02-429-1318</p>
+          </article>
+          <article class="notice-card">
+            <p class="notice-card__meta"><span class="chip">컨퍼런스</span> <span>일정 준비 중</span></p>
+            <h3 class="notice-card__title">비전컨퍼런스 일정·포스터 준비 중</h3>
+            <p class="notice-card__lead">다음 비전컨퍼런스의 일정과 포스터, 참가 안내를 준비하고 있습니다. <a href="vision-conference.html">비전컨퍼런스 안내 페이지</a>에서 확인하실 수 있습니다.</p>
+          </article>
+        </div>
+      </noscript>
+
+      <p class="news-note">
+        ※ 새 공지는 이 목록의 위에 차례로 쌓입니다. 일정 변경이나 접수 마감처럼 급한 안내도 이 자리에 올립니다.
+        공지 문의 — 02-429-1318 · aichurchsystem@gmail.com
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__brand-head">
+          <img class="footer__logo" src="assets/logo/logo-light.png" alt="GV청소년선교회" width="757" height="185" loading="lazy" />
+        </div>
+        <p class="footer__tagline">GV YOUTH MISSION · SINCE 1997</p>
+        <p class="footer__addr">
+          대한예수교장로회 글로벌비전교회 · GV청소년문화교육원<br />
+          (05048) 서울특별시 광진구 구의강변로3가길 33, 2층<br />
+          대표전화 02-429-1318 · 팩스 02-429-1319<br />
+          고유번호 212-82-63109
+        </p>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col footer__col--two">
+          <h5>청소년 소식</h5>
+          <a href="archive.html">청소년 정보 아카이브</a>
+          <a href="archive.html?cat=news">국내·해외 청소년 뉴스</a>
+          <a href="archive.html?cat=paper">청소년 신문기사</a>
+          <a href="archive.html?cat=policy">한국 청소년정책</a>
+          <a href="archive.html?cat=benefit">정부혜택·지원</a>
+          <a href="archive.html?cat=edu">교육부·수능 소식</a>
+        </div>
+        <div class="footer__col footer__col--two">
+          <h5>선교회</h5>
+          <a href="notices.html" aria-current="page">공지사항</a>
+          <a href="about-pastor.html">대표 소개·약력</a>
+          <a href="press.html">언론 보도</a>
+          <a href="education.html">교육 사역</a>
+          <a href="bible-conference-brochure.html">바이블컨퍼런스</a>
+          <a href="vision-conference.html">비전컨퍼런스</a>
+          <a href="index.html#history">연혁</a>
+        </div>
+        <div class="footer__col footer__col--inline">
+          <h5>문의</h5>
+          <a href="tel:01053283683">010-5328-3683</a>
+          <a href="mailto:pjy53283683@gmail.com">pjy53283683@gmail.com</a>
+          <a href="tel:024291318">선교회 02-429-1318</a>
+          <a href="https://www.youtube.com/@aichurchsystem" target="_blank" rel="noopener noreferrer">유튜브 @aichurchsystem</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__sns">
+      <span class="footer__sns-label">공식 SNS</span>
+      <a class="sns" href="https://www.facebook.com/gv1318" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="sns" href="https://www.instagram.com/gv_youthmission" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="sns" href="https://www.youtube.com/@GVPastor" target="_blank" rel="noopener noreferrer">YouTube @GVPastor</a>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 GV청소년선교회. All rights reserved.</p>
+      <p>
+        소식 카드 가운데 ‘시안 예시’ 표시가 붙은 것은 정보 구조를 보여 드리기 위한 예시이며, 실제 소식 카드는 원문 기사로 연결됩니다.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ 소식 상세 모달 ============================ -->
+<div class="modal modal--news" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" hidden>
+  <div class="modal__panel modal__panel--news" role="document">
+    <button class="modal__close" type="button" data-close-news aria-label="닫기">✕</button>
+    <div class="news-modal">
+      <div class="news-modal__head">
+        <span class="chip" id="newsModalChip">분류</span>
+        <span class="chip chip--sample">시안 예시</span>
+      </div>
+      <h3 id="newsModalTitle">소식 제목</h3>
+      <p class="news-modal__desc" id="newsModalDesc"></p>
+      <div class="news-modal__meta">
+        <span id="newsModalSource">출처</span>
+        <a class="btn btn--outline btn--sm" id="newsModalLink" href="#" target="_blank" rel="noopener noreferrer">출처 기관 바로가기</a>
+      </div>
+      <p class="news-modal__note">
+        ※ 이 카드는 정보 구조를 보여 드리기 위한 시안 예시입니다. 자동 수집 에이전트가 연결되면
+        실제 기사 원문과 게시 일자가 이 자리에 표시됩니다. 기관의 최신 소식은 위 ‘출처 기관 바로가기’에서 확인하실 수 있습니다.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/notices.js?v=20261125c"></script>
+<script src="assets/app.js?v=20261126b"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}</script>
+</body>
+</html>
