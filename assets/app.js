@@ -1011,7 +1011,7 @@
   });
 
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 1180) closeMobileMenu();
+    if (window.innerWidth > 1240) closeMobileMenu();
   });
 
   /* ----------------------------------------------------------------------

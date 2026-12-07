@@ -2142,8 +2142,8 @@ section[id], div[id], article[id] { scroll-margin-top: calc(var(--header-h) + 20
   .about-grid { grid-template-columns: 340px minmax(0, 1fr); }
 }
 
-/* 항목 7개 GNB가 한 줄에 들어가지 않는 폭부터는 햄버거 메뉴로 전환 */
-@media (max-width: 1180px) {
+/* 항목 8개(웹툰 포함) GNB가 한 줄에 들어가지 않는 폭부터는 햄버거 메뉴로 전환 */
+@media (max-width: 1240px) {
   .nav, .header-cta { display: none; }
   .burger { display: inline-flex; }
   .icon-btn { display: none; }
