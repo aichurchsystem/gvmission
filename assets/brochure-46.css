@@ -733,11 +733,11 @@ ul, ol { padding: 0; list-style: none; }
   box-shadow: 0 20px 40px rgba(20, 16, 8, .24), 0 3px 8px rgba(20, 16, 8, .14);
 }
 .books6__meta {
-  display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 6px;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px;
   margin-top: 11px; align-items: baseline;
 }
 .books6__num { grid-row: 1 / span 2; font-size: 12px; font-weight: 800; color: var(--lime-deep); letter-spacing: .02em; }
-.books6__meta b { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.035em; }
+.books6__meta b { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.022em; }
 .books6__sub { font-size: 12px; color: #7b8698; letter-spacing: -.01em; }
 
 .books6__foot {
