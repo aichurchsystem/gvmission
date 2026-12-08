@@ -941,20 +941,27 @@ ul, ol { padding: 0; list-style: none; }
 
 @media (max-width: 760px) {
   .news4 { padding-block: 20px 16px; }
-  .news4__grid { gap: 8px; }
+  .news4__grid { gap: 8px; align-items: stretch; }
   .news4-card { padding: 10px 11px 8px; border-radius: 10px; gap: 4px; }
-  .news4-card h3 { font-size: 12.8px; line-height: 1.38; -webkit-line-clamp: 3; }
-  .news4-card p { font-size: 11px; -webkit-line-clamp: 2; }
-  .news4-card__foot { font-size: 10px; padding-top: 5px; }
-  .news4-card__more { display: none; }
+  /* 2026-12-08 — 모바일 2×2 칸에서 제목을 줄이지 않고 다 보여 주고,
+     요약문과 '자세히 보기'도 살립니다(목사님 요구). */
+  .news4-card h3 {
+    font-size: 12.6px; line-height: 1.36; letter-spacing: -.035em;
+    display: block; -webkit-line-clamp: none; -webkit-box-orient: initial; overflow: visible;
+  }
+  .news4-card p { font-size: 10.9px; line-height: 1.5; -webkit-line-clamp: 3; }
+  .news4-card__foot { font-size: 9.8px; padding-top: 5px; flex-wrap: wrap; gap: 1px 6px; }
+  .news4-card__foot > span:first-child { flex: 1 1 100%; }
+  .news4-card__more { display: inline-block; margin-left: auto; font-size: 10px; }
+  .news4-card__more i { margin-left: 2px; }
   .news4-card .chip { font-size: 10px; padding: 2px 6px; }
   .news4__tools { gap: 8px; }
   .news4__count { display: none; }
 }
 
 @media (max-width: 430px) {
-  .news4-card p { display: none; }
-  .news4-card h3 { font-size: 12.4px; -webkit-line-clamp: 3; }
+  .news4-card h3 { font-size: 12.4px; }
+  .news4-card p { display: -webkit-box; font-size: 10.6px; -webkit-line-clamp: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
