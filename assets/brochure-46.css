@@ -692,3 +692,8 @@ ul, ol { padding: 0; list-style: none; }
   .spk__tx b { font-size: 13.5px; }
   .spk__tx span { font-size: 10.8px; }
 }
+
+/* ===== 컨퍼런스 긴 배너 (2026-12-08 홈에서 이 페이지 맨 위로 옮김) ===== */
+.conf-banner { padding: 0; margin: 0; background: #010720; }
+.conf-banner picture { display: block; max-width: 1200px; margin: 0 auto; }
+.conf-banner__img { display: block; width: 100%; height: auto; }

@@ -90,11 +90,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" />
+<link rel="preload" as="image" href="assets/banner-conf-46-web-800.webp?v=20261126c" type="image/webp" />
 <link rel="preload" as="image" href="assets/images/conf46/poster-46.jpg?v=20261126" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/favicon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon-180.png" />
-<link rel="stylesheet" href="assets/brochure-46.css?v=20261126b" />
+<link rel="stylesheet" href="assets/brochure-46.css?v=20261208a" />
 </head>
 
 <body>
@@ -130,6 +131,23 @@
 </header>
 
 <main>
+  <!-- ==================== 컨퍼런스 배너 (2026-12-08 홈에서 이 자리로 옮김) ====================
+       제46차 청소년 바이블컨퍼런스 홍보용 긴 배너(1200×6130).
+       이미지·문구를 고칠 때는 원본 work/press-46/배너-제46차-바이블컨퍼런스-웹홍보.png 를
+       다시 만들어 assets/banner-conf-46-web.(webp|jpg) 로 넣고 버전(?v=)을 올립니다. -->
+  <section class="conf-banner" aria-label="제46차 청소년 바이블컨퍼런스 안내">
+    <picture>
+      <source type="image/webp"
+              srcset="assets/banner-conf-46-web-800.webp?v=20261126c 800w, assets/banner-conf-46-web.webp?v=20261126c 1200w"
+              sizes="(max-width: 1248px) 100vw, 1200px" />
+      <img class="conf-banner__img"
+           src="assets/banner-conf-46-web.jpg?v=20261126c"
+           width="1200" height="6130"
+           alt="제46차 청소년 바이블컨퍼런스 — 2027년 1월 14~16일 가평 승동기도원"
+           decoding="async" fetchpriority="high" />
+    </picture>
+  </section>
+
   <!-- ============================ 표지 ============================ -->
   <section class="wb-hero" aria-labelledby="brochureTitle">
     <svg class="wb-hero__lane" viewBox="0 0 600 700" fill="none" aria-hidden="true" preserveAspectRatio="xMinYMax slice">
