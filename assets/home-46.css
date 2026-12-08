@@ -267,36 +267,44 @@ ul, ol { padding: 0; list-style: none; }
 }
 .cover__lane { position: absolute; left: -8%; bottom: -22%; width: 66%; height: 130%; opacity: .5; pointer-events: none; }
 .cover__in {
-  position: relative; display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
-  gap: 30px; align-items: center;
-  padding-block: 26px 30px;
+  position: relative; display: block;
+  padding-block: 20px 22px;
 }
+/* 기관명(작게) → 표제(크게)를 한 덩어리로 붙입니다 (2026-12-08 목사님 지시).
+   오른쪽에는 설립·대표·사역·연락과 주요 버튼을 바닥선에 맞춰 둡니다. */
+.cover__txt {
+  display: grid; grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 20px 40px; align-items: end;
+}
+.cover__lockup { min-width: 0; }
 .cover__k {
   display: flex; align-items: center; gap: 9px;
-  font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #aebbd8;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: #cfd9ee;
 }
-.cover__k b { color: var(--lime); letter-spacing: .08em; font-family: "Anton", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 12px; }
+.cover__k b { color: var(--lime); letter-spacing: .06em; font-family: "Anton", "Pretendard Variable", sans-serif; font-weight: 400; font-size: 12px; }
 .cover__k i { width: 18px; height: 1px; background: rgba(255, 255, 255, .32); display: block; }
 
 .cover h1 {
-  margin-top: 10px;
-  font-size: clamp(30px, 5.8vw, 58px); line-height: 1.12; font-weight: 900;
+  margin-top: 1px;
+  font-size: clamp(30px, 4.7vw, 54px); line-height: 1.08; font-weight: 900;
   letter-spacing: -.045em; color: #fff;
 }
 .cover h1 span { display: block; color: var(--lime); }
 .cover__lede {
-  margin-top: 12px; font-size: 14.5px; line-height: 1.6; color: #eaf0fb; font-weight: 600;
+  margin-top: 10px; max-width: 560px; font-size: 14px; line-height: 1.6; color: #eaf0fb; font-weight: 600;
 }
 .cover__desc {
   margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: #a9b8d5;
 }
 .cover__facts {
-  margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid rgba(255, 255, 255, .16);
 }
-.cover__facts > div { padding: 9px 12px 0 0; }
-.cover__facts > div:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, .16); padding-left: 12px; }
+.cover__facts > div { padding: 8px 14px 0 0; }
+.cover__facts > div + div,
+.cover__facts > div:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, .16); padding-left: 14px; }
+.cover__facts > div:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 7px; }
 .cover__facts dt { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #93a4c6; }
 .cover__facts dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 800; color: #fff; line-height: 1.35; }
 .cover__facts dd small { display: block; font-size: 10.5px; font-weight: 500; color: #a9b8d5; margin-top: 1px; }
@@ -308,19 +316,20 @@ ul, ol { padding: 0; list-style: none; }
 }
 .cover__more:hover { color: var(--lime); border-color: var(--lime); }
 
-/* 사진 (칸마다 다른 사진이 시차를 두고 바뀝니다 — assets/app.js) */
+/* 사진 (칸마다 다른 사진이 시차를 두고 바뀝니다 — assets/app.js)
+   2026-12-08: 표제 아래 전폭 띠로 내리고, 그 밑에 청소년 소식 네 장이 이어집니다. */
 .cover__media {
-  position: relative;
-  display: grid; grid-template-columns: 1.2fr .8fr; grid-template-rows: 1fr 1fr;
-  gap: 7px; height: clamp(240px, 30vw, 330px);
+  position: relative; margin-top: 20px;
+  display: grid; grid-template-columns: 1.5fr minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr;
+  gap: 7px; height: clamp(160px, 16.5vw, 220px);
 }
 .mosaic__cell {
   position: relative; overflow: hidden; border-radius: 10px; background: var(--navy-deep);
   border: 1px solid rgba(255, 255, 255, .14);
 }
-.mosaic__cell:nth-child(1) { grid-row: 1 / 3; }
-.mosaic__cell:nth-child(2) { grid-column: 2; grid-row: 1; }
-.mosaic__cell:nth-child(3) { grid-column: 2; grid-row: 2; }
+.mosaic__cell:nth-child(1) { grid-row: auto; grid-column: auto; }
+.mosaic__cell:nth-child(2) { grid-column: auto; grid-row: auto; }
+.mosaic__cell:nth-child(3) { grid-column: auto; grid-row: auto; }
 .mosaic__cell img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; transition: opacity .9s ease;
@@ -752,7 +761,7 @@ ul, ol { padding: 0; list-style: none; }
 /* ============================ 반응형 ============================ */
 @media (max-width: 1080px) {
   .nav__link { padding: 0 7px; font-size: 12px; }
-  .cover__in { gap: 22px; }
+  .cover__txt { grid-template-columns: minmax(0, 1fr) 400px; gap: 18px 26px; }
   .about { grid-template-columns: 270px minmax(0, 1fr); }
 }
 
@@ -760,9 +769,13 @@ ul, ol { padding: 0; list-style: none; }
   .nav, .hdr-tel { display: none; }
   .burger { display: flex; }
   .header__actions { margin-left: auto; }
-  .cover__in { grid-template-columns: 1fr; gap: 18px; padding-block: 20px 24px; }
-  .cover__media { order: -1; }
-  .cover__media { height: 210px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr; }
+  .cover__in { padding-block: 18px 20px; }
+  .cover__txt { grid-template-columns: 1fr; gap: 14px; }
+  .cover__lede { max-width: 100%; }
+  .cover__side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; align-items: end; }
+  .cover__facts { margin-top: 0; }
+  .cover__cta { margin-top: 10px; }
+  .cover__media { height: 190px; grid-template-columns: 1.4fr minmax(0, 1fr) minmax(0, 1fr); }
   .mosaic__cell:nth-child(1) { grid-row: 1; grid-column: 1; }
   .mosaic__cell:nth-child(2) { grid-column: 2; grid-row: 1; }
   .mosaic__cell:nth-child(3) { grid-column: 3; grid-row: 1; }
@@ -791,10 +804,16 @@ ul, ol { padding: 0; list-style: none; }
   .phead { margin-bottom: 13px; padding-bottom: 10px; }
   .phead h2 { font-size: 21px; }
   .phead__lead { font-size: 12px; }
-  .cover h1 { font-size: clamp(29px, 9.4vw, 38px); }
-  .cover__lede { font-size: 13.5px; }
+  .cover h1 { font-size: clamp(28px, 8.6vw, 38px); }
+  .cover__lede { font-size: 13.5px; margin-top: 8px; }
   .cover__desc { font-size: 11.8px; }
-  .cover__media { height: 186px; gap: 5px; }
+  .cover__facts { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .cover__facts > div { padding-top: 7px; }
+  .cover__facts > div + div { padding-left: 12px; }
+  .cover__facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cover__facts > div:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, .12); }
+  .cover__side { grid-template-columns: 1fr; }
+  .cover__media { height: 150px; gap: 5px; margin-top: 16px; }
   .cover__facts dd { font-size: 12.8px; }
   .cover__cta .btn { flex: 1 1 calc(50% - 4px); }
   .cover__more { flex: 1 1 100%; justify-content: flex-start; }
@@ -827,7 +846,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 @media (max-width: 430px) {
-  .cover__media { height: 168px; }
+  .cover__media { height: 150px; grid-template-columns: 1.5fr minmax(0, 1fr); }
+  .mosaic__cell:nth-child(3) { display: none; }
   .cover__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .cover__cta .btn { flex: none; width: 100%; }
   .cover__cta .btn--lime { grid-column: 1 / -1; }
@@ -839,9 +859,114 @@ ul, ol { padding: 0; list-style: none; }
   .qr-row span { font-size: 10px; }
 }
 
+/* ============================ 청소년 소식 · 네 장 순환 ============================ */
+/* 2026-12-08 — 표지 사진 바로 아래. 네 건을 2열×2행으로 두고 6초마다 다음 네 건으로 넘어갑니다.
+   NEW 표시는 최근 소식에만 붙고, 천천히 깜빡입니다(assets/app.js 3-b2). */
+.news4 {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+  padding-block: 26px 22px;
+}
+.news4 .phead { padding-bottom: 10px; margin-bottom: 12px; }
+.news4 .phead__lead { max-width: 720px; }
+
+.news4__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.news4-card {
+  display: flex; flex-direction: column; gap: 5px;
+  background: #fff; border: 1px solid #e3e5d8; border-radius: 12px;
+  padding: 12px 15px 10px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(13, 26, 56, .03);
+  transition: border-color .15s ease, box-shadow .15s ease, opacity .24s ease, transform .24s ease;
+}
+.news4-card:hover, .news4-card:focus-visible { border-color: #c3ccc9; box-shadow: var(--shadow-s); }
+.news4-card:focus-visible { outline: 3px solid var(--lime-deep); outline-offset: 2px; }
+.news4-card__top { display: flex; align-items: center; gap: 6px; }
+.news4-card h3 {
+  font-size: 14.5px; line-height: 1.4; font-weight: 800; color: var(--ink); letter-spacing: -.03em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.news4-card p {
+  font-size: 11.8px; line-height: 1.55; color: var(--slate);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.news4-card__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: auto; padding-top: 6px; border-top: 1px solid #eef0e4;
+  font-size: 10.5px; color: #8b96ab;
+}
+.news4-card__foot > span:first-child {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.news4-card__more { flex: 0 0 auto; font-weight: 800; color: var(--lime-deep); white-space: nowrap; }
+.news4-card__more i { font-style: normal; }
+
+/* NEW — 라임 배지, 2초 주기로 은은하게 깜빡임 */
+.news4-card__new {
+  margin-left: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; padding: 2px 6px; border-radius: 5px;
+  background: var(--lime); color: #22300a;
+  font-size: 10px; font-weight: 900; letter-spacing: .06em; line-height: 1.25;
+  animation: news4-blink 2s ease-in-out infinite;
+}
+@keyframes news4-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+/* 넘김 — 카드가 살짝 가라앉았다가 다음 네 건으로 */
+.news4__grid.is-swapping .news4-card { opacity: 0; transform: translateY(5px); }
+
+.news4__foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 14px; margin-top: 12px;
+}
+.news4__cats { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; }
+.news4__cat {
+  font-size: 11.5px; font-weight: 700; color: var(--slate);
+  border-bottom: 1px solid transparent; padding-bottom: 1px;
+}
+.news4__cat:hover { color: var(--lime-deep); border-color: var(--lime-deep); }
+.news4__tools { display: flex; align-items: center; gap: 12px; }
+.news4__count { font-size: 11px; color: #7d89a3; }
+.news4__count b { color: var(--ink); font-weight: 800; }
+.news4__pause {
+  font-size: 11px; font-weight: 700; color: var(--slate);
+  border: 1px solid #dcdfd0; border-radius: 999px; padding: 3px 10px; background: #fff;
+}
+.news4__pause:hover { border-color: var(--lime-deep); color: var(--lime-deep); }
+.news4__pause[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+@media (max-width: 760px) {
+  .news4 { padding-block: 20px 16px; }
+  .news4__grid { gap: 8px; }
+  .news4-card { padding: 10px 11px 8px; border-radius: 10px; gap: 4px; }
+  .news4-card h3 { font-size: 12.8px; line-height: 1.38; -webkit-line-clamp: 3; }
+  .news4-card p { font-size: 11px; -webkit-line-clamp: 2; }
+  .news4-card__foot { font-size: 10px; padding-top: 5px; }
+  .news4-card__more { display: none; }
+  .news4-card .chip { font-size: 10px; padding: 2px 6px; }
+  .news4__tools { gap: 8px; }
+  .news4__count { display: none; }
+}
+
+@media (max-width: 430px) {
+  .news4-card p { display: none; }
+  .news4-card h3 { font-size: 12.4px; -webkit-line-clamp: 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news4-card { transition: none; }
+  .news4-card__new { animation: none; }
+  .news4__grid.is-swapping .news4-card { opacity: 1; transform: none; }
+}
+
 /* ============================ 인쇄 ============================ */
 @media print {
-  .topbar, .site-header, .mobile-menu, .conf-banner, .modal, .cover__cta { display: none !important; }
+  .topbar, .site-header, .mobile-menu, .conf-banner, .modal, .cover__cta,
+  .news4__tools, .news4__cats, .news4-card__new { display: none !important; }
   body { background: #fff; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .sect { break-inside: avoid; }

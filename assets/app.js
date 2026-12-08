@@ -643,57 +643,137 @@
   }
 
   /* ----------------------------------------------------------------------
-     3-b. 메인 '오늘의 브리핑' — 왼쪽 주요 브리핑 2건 + 오른쪽 분야별 1건씩
-     (전체 목록·분류 탭·검색은 청소년 정보 아카이브 archive.html 이 맡는다)
+     3-b2. 홈 '청소년 소식' — 네 장씩(2열×2행), 6초마다 다음 네 건으로
+     · 실제로 수집·게시된 소식(sample 없음)만 새 날짜 순으로 돌립니다.
+     · NEW = 가장 최근 소식 기준 이틀 안에 올라온 소식(최대 3개), 라임 배지가 은은히 깜빡임.
+     · 마우스를 올리거나 카드에 초점을 두면 잠시 멈추고, ‘자동 넘김 멈춤’ 버튼으로 끄고 켤 수 있습니다.
+     · 모션 감소 설정·스크립트 실패 시에는 네 장이 그대로 보입니다.
      ---------------------------------------------------------------------- */
-  var briefLead = byId('briefLead');
-  var briefCats = byId('briefCats');
+  var news4Grid = byId('news4Grid');
+  var news4Pause = byId('news4Pause');
+  var news4Count = byId('news4Count');
 
-  /* 대표 브리핑으로 세울 소식 — 실제 수집·게시된 소식 중 최신 두 건을 세우고,
-     실제 소식이 모자라면 시안 예시로 채웁니다. */
-  var BRIEF_LEAD_IDS = (function () {
-    var live = [], sample = [];
-    ARTICLES.forEach(function (a) { (a.sample ? sample : live).push(a.id); });
-    return live.concat(sample).slice(0, 2);
-  })();
-  var BRIEF_CAT_ORDER = ['news', 'paper', 'policy', 'benefit', 'edu'];
-
-  function briefCardHTML(a) {
-    var c = CATS[a.cat];
-    return '' +
-      '<article class="brief-card" data-article="' + esc(a.id) + '" tabindex="0" role="button" aria-label="' + esc(a.title) + ' — 소식 요약 보기">' +
-        '<div class="brief-card__top">' +
-          '<span class="chip ' + c.chip + '">' + esc(c.label) + '</span>' +
-          (a.sample ? '<span class="chip chip--sample">시안 예시</span>' : '') +
-        '</div>' +
-        '<h4>' + esc(a.title) + '</h4>' +
-        '<p class="brief-card__desc">' + esc(a.desc) + '</p>' +
-        '<div class="brief-card__foot">' +
-          '<span>' + esc(a.source) + '</span>' +
-          '<span class="brief-card__more">자세히 보기 <span aria-hidden="true">→</span></span>' +
-        '</div>' +
-      '</article>';
+  function articleDate(a) {
+    var m = /(\d{4})-(\d{2})-(\d{2})/.exec(a.datetime || a.source || '');
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : 0;
   }
 
-  function briefRowHTML(a) {
-    var c = CATS[a.cat];
-    return '' +
-      '<li>' +
-        '<a class="brief-row" href="archive.html?cat=' + encodeURIComponent(a.cat) + '">' +
-          '<span class="chip ' + c.chip + '">' + esc(c.label) + '</span>' +
-          '<span class="brief-row__title">' + esc(a.title) + '</span>' +
-        '</a>' +
-      '</li>';
-  }
+  if (news4Grid) {
+    var NEWS4_SIZE = 4;
+    var NEWS4_MS = 6000;
+    var NEWS4_DAY = 86400000;
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  if (briefLead) {
-    briefLead.innerHTML = BRIEF_LEAD_IDS.map(articleById).filter(Boolean).map(briefCardHTML).join('');
-  }
-  if (briefCats) {
-    briefCats.innerHTML = BRIEF_CAT_ORDER.map(function (k) {
-      for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].cat === k) return briefRowHTML(ARTICLES[i]);
-      return '';
-    }).join('');
+    var news4List = ARTICLES
+      .map(function (a, i) { return { a: a, d: articleDate(a), i: i }; })
+      .filter(function (o) { return !o.a.sample; })
+      .sort(function (x, y) { return (y.d - x.d) || (x.i - y.i); })
+      .map(function (o) { return o.a; });
+
+    var news4Newest = news4List.reduce(function (m, a) { return Math.max(m, articleDate(a)); }, 0);
+    var news4New = {};
+    var news4Marked = 0;
+    news4List.forEach(function (a) {
+      var d = articleDate(a);
+      if (d && news4Newest && d >= news4Newest - 2 * NEWS4_DAY && news4Marked < 3) {
+        news4New[a.id] = true;
+        news4Marked++;
+      }
+    });
+
+    var news4Pages = [];
+    for (var p = 0; p < news4List.length; p += NEWS4_SIZE) {
+      news4Pages.push(news4List.slice(p, p + NEWS4_SIZE));
+    }
+    if (news4Pages.length > 1) {
+      var lastPage = news4Pages[news4Pages.length - 1];
+      if (lastPage.length < NEWS4_SIZE) {
+        news4Pages[news4Pages.length - 1] = lastPage.concat(news4List.slice(0, NEWS4_SIZE - lastPage.length));
+      }
+    }
+
+    function news4Card(a) {
+      var c = CATS[a.cat];
+      return '' +
+        '<article class="news4-card" role="listitem" data-article="' + esc(a.id) + '" tabindex="0" aria-label="' + esc(a.title) + ' — 소식 요약 보기">' +
+          '<div class="news4-card__top">' +
+            '<span class="chip ' + c.chip + '">' + esc(c.label) + '</span>' +
+            (news4New[a.id] ? '<span class="news4-card__new">NEW</span>' : '') +
+          '</div>' +
+          '<h3>' + esc(a.title) + '</h3>' +
+          '<p>' + esc(a.desc) + '</p>' +
+          '<div class="news4-card__foot"><span>' + esc(a.source) + '</span>' +
+            '<span class="news4-card__more">자세히 보기 <i aria-hidden="true">→</i></span></div>' +
+        '</article>';
+    }
+
+    var news4At = 0;
+    var news4Timer = null;
+    var news4Hold = false;
+    var news4Off = false;
+
+    function news4Paint(i, swap) {
+      var page = news4Pages[i] || [];
+      var html = page.map(news4Card).join('');
+      if (!swap || reduceMotion) {
+        news4Grid.classList.remove('is-swapping');
+        news4Grid.innerHTML = html;
+        return;
+      }
+      news4Grid.classList.add('is-swapping');
+      window.setTimeout(function () {
+        news4Grid.innerHTML = html;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { news4Grid.classList.remove('is-swapping'); });
+        });
+      }, 240);
+    }
+
+    function news4Next() {
+      if (news4Pages.length < 2) return;
+      news4At = (news4At + 1) % news4Pages.length;
+      news4Paint(news4At, true);
+    }
+
+    function news4Start() {
+      news4Stop();
+      if (reduceMotion || news4Pages.length < 2) return;
+      news4Timer = window.setInterval(function () {
+        if (document.hidden || news4Hold || news4Off) return;
+        news4Next();
+      }, NEWS4_MS);
+    }
+
+    function news4Stop() {
+      if (news4Timer) { window.clearInterval(news4Timer); news4Timer = null; }
+    }
+
+    news4At = 0;
+    news4Paint(0, false);
+    if (news4Count) news4Count.textContent = news4List.length;
+    news4Start();
+
+    if (news4Pause) {
+      if (reduceMotion || news4Pages.length < 2) {
+        news4Pause.hidden = true;
+      } else {
+        news4Pause.addEventListener('click', function () {
+          news4Off = !news4Off;
+          news4Pause.setAttribute('aria-pressed', news4Off ? 'true' : 'false');
+          news4Pause.textContent = news4Off ? '자동 넘김 다시 시작' : '자동 넘김 멈춤';
+          if (news4Off) news4Stop(); else news4Start();
+        });
+      }
+    }
+
+    news4Grid.addEventListener('mouseenter', function () { news4Hold = true; });
+    news4Grid.addEventListener('mouseleave', function () { news4Hold = false; });
+    news4Grid.addEventListener('focusin', function () { news4Hold = true; });
+    news4Grid.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        news4Hold = news4Grid.contains(document.activeElement);
+      }, 0);
+    });
   }
 
   /* ----------------------------------------------------------------------
