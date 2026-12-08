@@ -19,7 +19,7 @@
   position: absolute; right: 168px; top: 50%; transform: translateY(-50%);
   font-family: "Anton", "Pretendard Variable", sans-serif;
   font-size: 186px; line-height: .8; letter-spacing: -.01em;
-  color: rgba(13, 26, 56, .055);
+  color: rgba(13, 26, 56, .085);
   pointer-events: none; user-select: none;
 }
 
