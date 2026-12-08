@@ -16,10 +16,10 @@
 /* 오른쪽 빈 자리에 크게 깔리는 D-7 워터마크 — 글자와 겹치지 않게 아주 옅게 */
 .toonband::after {
   content: "D-7";
-  position: absolute; right: 168px; top: 50%; transform: translateY(-50%);
+  position: absolute; right: 214px; top: 50%; transform: translateY(-50%);
   font-family: "Anton", "Pretendard Variable", sans-serif;
-  font-size: 186px; line-height: .8; letter-spacing: -.01em;
-  color: rgba(13, 26, 56, .085);
+  font-size: 124px; line-height: .8; letter-spacing: -.01em;
+  color: rgba(13, 26, 56, .07);
   pointer-events: none; user-select: none;
 }
 
