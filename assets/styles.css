@@ -5218,3 +5218,19 @@ a.topbar__label:hover { background-color: #f2f7ff; }
   .contact__card li { white-space: normal; font-size: 12.8px; padding: 2.5px 0 2.5px 13px; }
   .contact__card li::before { top: 8px; }
 }
+
+/* ============================ 저서 6권 카드 — 표지 추가 (2026-12-08 새 장정) ============================ */
+.ph-book { display: grid; grid-template-columns: 66px minmax(0, 1fr); column-gap: 15px; align-items: start; }
+.ph-book .ph-book__cover {
+  grid-row: 1 / span 3; margin: 0; padding: 0;
+  display: block; border-radius: 3px; overflow: hidden;
+  box-shadow: 0 6px 14px rgba(13, 26, 56, .14), 0 1px 3px rgba(13, 26, 56, .1);
+}
+.ph-book .ph-book__cover img { width: 100%; height: auto; aspect-ratio: 704 / 1000; object-fit: cover; }
+.ph-book .ph-book__tx { display: flex; flex-direction: column; min-width: 0; }
+.ph-book .ph-book__tx strong { margin-top: 8px; font-size: 15.5px; }
+.ph-book .ph-book__tx span { margin-top: 8px; padding-top: 0; font-size: 11.8px; }
+@media (max-width: 640px) {
+  .ph-book { grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; }
+  .ph-book .ph-book__tx strong { font-size: 14.5px; }
+}
