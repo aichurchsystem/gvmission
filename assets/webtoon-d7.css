@@ -9,11 +9,22 @@
    ========================================================================== */
 
 .toonband {
+  position: relative; overflow: hidden;
   background: var(--paper);
   border-block: 1px solid var(--line);
 }
+/* 오른쪽 빈 자리에 크게 깔리는 D-7 워터마크 — 글자와 겹치지 않게 아주 옅게 */
+.toonband::after {
+  content: "D-7";
+  position: absolute; right: 168px; top: 50%; transform: translateY(-50%);
+  font-family: "Anton", "Pretendard Variable", sans-serif;
+  font-size: 186px; line-height: .8; letter-spacing: -.01em;
+  color: rgba(13, 26, 56, .055);
+  pointer-events: none; user-select: none;
+}
 
 .toonband__in {
+  position: relative; z-index: 1;
   display: grid;
   grid-template-columns: 172px minmax(0, 1fr) auto;
   gap: 22px;
@@ -71,6 +82,10 @@
 .toonband__cta { display: flex; flex-direction: column; gap: 6px; width: 168px; }
 .toonband__cta .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.2; }
 
+@media (max-width: 1180px) {
+  .toonband::after { display: none; }
+}
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 860px) {
   .toonband__in {
@@ -83,6 +98,7 @@
   .toonband__lede { margin-top: 5px; font-size: 11.5px; }
   .toonband__when { margin-top: 5px; font-size: 11px; }
   .toonband__k span { font-size: 10px; }
+  .toonband::after { display: none; }
   .toonband__cta {
     grid-column: 1 / -1;
     width: auto; flex-direction: row; flex-wrap: wrap; gap: 5px;
