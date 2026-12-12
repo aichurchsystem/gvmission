@@ -75,6 +75,21 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png" />
 <link rel="stylesheet" href="/assets/styles.css?v=20261208a" />
 <link rel="stylesheet" href="/assets/toon.css?v=20261208a" />
+<style>
+/* ── 포스터 공지 (2026-12-12) ── */
+.tw-poster{padding:56px 0 8px;background:#05070b;color:#f2ead9;}
+.tw-poster__in{display:flex;flex-wrap:wrap;gap:44px;align-items:center;justify-content:center;}
+.tw-poster__img{flex:0 0 300px;max-width:300px;display:block;border-radius:6px;overflow:hidden;
+  box-shadow:0 18px 48px rgba(0,0,0,.55);}
+.tw-poster__img img{display:block;width:100%;height:auto;}
+.tw-poster__txt{flex:1 1 300px;min-width:260px;}
+.tw-poster__k{font-size:13px;letter-spacing:.24em;color:#cfae67;font-weight:700;margin:0 0 10px;}
+.tw-poster__txt h2{font-family:'Nanum Myeongjo',serif;font-size:clamp(28px,4.4vw,44px);line-height:1.28;
+  margin:0 0 14px;color:#fbf8f2;letter-spacing:-.01em;}
+.tw-poster__lede{margin:0 0 14px;font-size:15px;line-height:1.8;color:rgba(226,232,240,.86);}
+.tw-poster__date{margin:0 0 20px;font-size:14px;letter-spacing:.08em;color:#cfae67;font-weight:600;}
+@media (max-width:560px){.tw-poster{padding:36px 0 4px;}.tw-poster__in{gap:24px;}.tw-poster__img{flex:0 0 230px;max-width:230px;}}
+</style>
 </head>
 <body data-page="toon">
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -324,7 +339,28 @@
     </div>
   </section>
 
-  <!-- ============================ 읽기 ============================ -->
+  <!-- ============================ 포스터 공지 (QR로 들어온 사람용) ============================ -->
+  <section class="tw-poster" id="poster" aria-labelledby="posterTitle">
+    <div class="container">
+      <div class="tw-poster__in">
+        <a class="tw-poster__img" href="assets/images/webtoon-poster-1225.jpg" target="_blank" rel="noopener">
+          <img src="assets/images/webtoon-poster-1225.jpg" width="720" height="1280" loading="lazy" decoding="async"
+               alt="웹툰 「빛을 삼킨 소년」 세로 포스터 — 2026년 12월 25일 공개, 매주 화·목, gvmission.org/toon" />
+        </a>
+        <div class="tw-poster__txt">
+          <p class="tw-poster__k">성탄 선물</p>
+          <h2 id="posterTitle">2026년 12월 25일<br />게시합니다</h2>
+          <p class="tw-poster__lede">
+            QR로 들어오셨다면, 이 자리에 그날 첫 화가 열립니다.<br />
+            매주 화·목요일 자정에 한 화씩 올라갑니다.
+          </p>
+          <p class="tw-poster__date">2026. 12. 25. (금) 00:00 · 공개</p>
+          <a class="btn btn--lime" href="#episodes">화 목록 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="tw-read" id="read" aria-labelledby="readTitle">
     <h2 id="readTitle" class="visually-hidden">만화 읽기</h2>
 
