@@ -1217,49 +1217,30 @@
 })();
 
 /* ==========================================================================
-   히어로 사진 모자이크 — 지포커스 사역 현장 사진
-   · 사진을 바꾸려면 아래 HERO_PHOTOS 목록만 고치면 됩니다.
-     (assets/images/gallery/ 에 {이름}.jpg(1600) · {이름}-800.jpg · {이름}-400.jpg 세 판본)
+   히어로 사진 — 지포커스 사역 현장 사진
+   · 기본 사진 21장은 assets/hero-store.js 의 DEFAULTS 에 있습니다.
+   · 관리자(admin.html)가 사진이나 전환 방식을 바꾸면 Firestore 에서 읽어
+     새로고침 없이 그 자리에서 바뀝니다(hero-store.js → gvhero:update 사건).
+   · 전환 효과 4종은 assets/hero-engine.js 가 그립니다.
+     mosaic(모자이크) · vstripe(세로빗금) · hstripe(가로빗금) · fade(서서히교환)
    · scene 이 같은 사진은 한 칸에서 연달아 나오지 않습니다(같은 장면 연속 컷 방지).
    · needsLarge: true 인 사진(글자가 들어간 사진)은 큰 칸에만 나옵니다.
-   · 칸 하나가 사진을 바꾸는 간격 = INTERVAL_MS, 겹쳐 바뀌는 시간 = FADE_MS
-     (FADE_MS는 styles.css 의 --mosaic-fade 와 같게 맞춥니다)
+   · 칸 하나가 사진을 바꾸는 간격 = INTERVAL_MS
    ========================================================================== */
 (function () {
   'use strict';
 
+  var STORE = window.GVHeroStore || null;
+  var FX = window.GVHeroFX || null;
 
-  var HERO_PHOTOS = [
-    { src: 'assets/images/gallery/gfocus-stand-group.jpg', srcset: 'assets/images/gallery/gfocus-stand-group-400.jpg 400w, assets/images/gallery/gfocus-stand-group-800.jpg 800w, assets/images/gallery/gfocus-stand-group.jpg 1600w', w: 1600, scene: 'stand', caption: 'STAND 비전 수련회 단체사진', priority: true },
-    { src: 'assets/images/gallery/gfocus-prayer-1.jpg', srcset: 'assets/images/gallery/gfocus-prayer-1-400.jpg 400w, assets/images/gallery/gfocus-prayer-1-800.jpg 800w, assets/images/gallery/gfocus-prayer-1.jpg 1600w', w: 1600, scene: 'prayer', caption: '안수 기도', priority: true },
-    { src: 'assets/images/gallery/gfocus-worship-panorama.jpg', srcset: 'assets/images/gallery/gfocus-worship-panorama-400.jpg 359w, assets/images/gallery/gfocus-worship-panorama-800.jpg 718w, assets/images/gallery/gfocus-worship-panorama.jpg 1435w', w: 1435, scene: 'worship', caption: '찬양하는 집회 전경', priority: true },
-    { src: 'assets/images/gallery/gfocus-lecture-banner.jpg', srcset: 'assets/images/gallery/gfocus-lecture-banner-400.jpg 400w, assets/images/gallery/gfocus-lecture-banner-800.jpg 800w, assets/images/gallery/gfocus-lecture-banner.jpg 1600w', w: 1600, scene: 'lecture', caption: '강당 강의', priority: true },
-    { src: 'assets/images/gallery/gfocus-media-team.jpg', srcset: 'assets/images/gallery/gfocus-media-team-400.jpg 359w, assets/images/gallery/gfocus-media-team-800.jpg 718w, assets/images/gallery/gfocus-media-team.jpg 1435w', w: 1435, scene: 'media', caption: '미디어 중계팀', priority: true },
-    { src: 'assets/images/gallery/gfocus-counsel-group.jpg', srcset: 'assets/images/gallery/gfocus-counsel-group-400.jpg 400w, assets/images/gallery/gfocus-counsel-group-800.jpg 800w, assets/images/gallery/gfocus-counsel-group.jpg 1600w', w: 1600, scene: 'counsel', caption: '청소년을 위한 무료 상담소 운영', priority: true },
-    { src: 'assets/images/gallery/gfocus-counsel-indoor.jpg', srcset: 'assets/images/gallery/gfocus-counsel-indoor-400.jpg 400w, assets/images/gallery/gfocus-counsel-indoor-800.jpg 800w, assets/images/gallery/gfocus-counsel-indoor.jpg 1600w', w: 1600, scene: 'counsel', caption: '무료 상담소 상담 장면', priority: true },
-    { src: 'assets/images/gallery/gfocus-counsel-booth.jpg', srcset: 'assets/images/gallery/gfocus-counsel-booth-400.jpg 400w, assets/images/gallery/gfocus-counsel-booth-800.jpg 800w, assets/images/gallery/gfocus-counsel-booth.jpg 1600w', w: 1600, scene: 'counsel', caption: '야외 무료 상담 부스', priority: true },
-    { src: 'assets/images/gallery/gfocus-forest-group.jpg', srcset: 'assets/images/gallery/gfocus-forest-group-400.jpg 400w, assets/images/gallery/gfocus-forest-group-800.jpg 800w, assets/images/gallery/gfocus-forest-group.jpg 1120w', w: 1120, scene: 'forest', caption: '숲속 단체사진' },
-    { src: 'assets/images/gallery/gfocus-stage-band.jpg', srcset: 'assets/images/gallery/gfocus-stage-band-400.jpg 400w, assets/images/gallery/gfocus-stage-band-800.jpg 800w, assets/images/gallery/gfocus-stage-band.jpg 1600w', w: 1600, scene: 'worship', caption: '무대 밴드 찬양', priority: true },
-    { src: 'assets/images/gallery/gfocus-sled-tube.jpg', srcset: 'assets/images/gallery/gfocus-sled-tube-400.jpg 359w, assets/images/gallery/gfocus-sled-tube-800.jpg 718w, assets/images/gallery/gfocus-sled-tube.jpg 1435w', w: 1435, scene: 'sled', caption: '눈썰매장' },
-    { src: 'assets/images/gallery/gfocus-party.jpg', srcset: 'assets/images/gallery/gfocus-party-400.jpg 359w, assets/images/gallery/gfocus-party-800.jpg 718w, assets/images/gallery/gfocus-party.jpg 1435w', w: 1435, scene: 'party', caption: '친교 시간' },
-    { src: 'assets/images/gallery/gfocus-lecture-christian.jpg', srcset: 'assets/images/gallery/gfocus-lecture-christian-400.jpg 400w, assets/images/gallery/gfocus-lecture-christian-800.jpg 800w, assets/images/gallery/gfocus-lecture-christian.jpg 1600w', w: 1600, scene: 'lecture', caption: '강당 강의', priority: true },
-    { src: 'assets/images/gallery/gfocus-band-vocal-1.jpg', srcset: 'assets/images/gallery/gfocus-band-vocal-1-400.jpg 400w, assets/images/gallery/gfocus-band-vocal-1-800.jpg 800w, assets/images/gallery/gfocus-band-vocal-1.jpg 1600w', w: 1600, scene: 'band', caption: '밴드 보컬 연습' },
-    { src: 'assets/images/gallery/gfocus-band-drum.jpg', srcset: 'assets/images/gallery/gfocus-band-drum-400.jpg 400w, assets/images/gallery/gfocus-band-drum-800.jpg 800w, assets/images/gallery/gfocus-band-drum.jpg 1600w', w: 1600, scene: 'band', caption: '드럼 연습' },
-    { src: 'assets/images/gallery/gfocus-prayer-2.jpg', srcset: 'assets/images/gallery/gfocus-prayer-2-400.jpg 400w, assets/images/gallery/gfocus-prayer-2-800.jpg 800w, assets/images/gallery/gfocus-prayer-2.jpg 1600w', w: 1600, scene: 'prayer', caption: '안수 기도', priority: true },
-    { src: 'assets/images/gallery/gfocus-prayer-3.jpg', srcset: 'assets/images/gallery/gfocus-prayer-3-400.jpg 400w, assets/images/gallery/gfocus-prayer-3-800.jpg 800w, assets/images/gallery/gfocus-prayer-3.jpg 1600w', w: 1600, scene: 'prayer', caption: '안수 기도', priority: true },
-    { src: 'assets/images/gallery/gfocus-sled-group-1.jpg', srcset: 'assets/images/gallery/gfocus-sled-group-1-400.jpg 400w, assets/images/gallery/gfocus-sled-group-1-800.jpg 800w, assets/images/gallery/gfocus-sled-group-1.jpg 1600w', w: 1600, scene: 'sled', caption: '눈썰매장 단체사진' },
-    { src: 'assets/images/gallery/gfocus-sled-group-2.jpg', srcset: 'assets/images/gallery/gfocus-sled-group-2-400.jpg 400w, assets/images/gallery/gfocus-sled-group-2-800.jpg 800w, assets/images/gallery/gfocus-sled-group-2.jpg 1600w', w: 1600, scene: 'sled', caption: '눈썰매장 단체사진' },
-    { src: 'assets/images/gallery/gfocus-conference-stand.jpg', srcset: 'assets/images/gallery/gfocus-conference-stand-400.jpg 359w, assets/images/gallery/gfocus-conference-stand-800.jpg 718w, assets/images/gallery/gfocus-conference-stand.jpg 1435w', w: 1435, scene: 'conference', caption: 'STAND 비전컨퍼런스 강의', needsLarge: true },
-    { src: 'assets/images/gallery/gfocus-conference-wide.jpg', srcset: 'assets/images/gallery/gfocus-conference-wide-400.jpg 400w, assets/images/gallery/gfocus-conference-wide-800.jpg 800w, assets/images/gallery/gfocus-conference-wide.jpg 1600w', w: 1600, scene: 'conference', caption: '강당 강의 전경', needsLarge: true }
-  ];
-
+  var PHOTOS = STORE ? STORE.state().photos.slice() : [];
+  var MODE = (STORE && STORE.state().transition) || 'mosaic';
   var INTERVAL_MS = 6000;   /* 칸 하나가 다음 사진으로 바뀌는 간격 (칸이 많아 길게) */
-  var FADE_MS = 900;        /* 크로스페이드 길이 */
 
   var root = document.querySelector('[data-hero-mosaic]');
-  if (!root || !HERO_PHOTOS.length) return;
+  if (!root || !PHOTOS.length) return;
 
-  /* 움직임 줄이기를 켠 분에게는 정지된 모자이크(HTML에 있는 사진) 그대로 둔다. */
+  /* 움직임 줄이기를 켠 분에게는 정지된 사진 그대로 둔다. */
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   /* 화면에서 감춘 칸(모바일 5칸 배치 등)은 빼고 돌린다 */
@@ -1269,47 +1250,75 @@
   if (!cellEls.length) return;
 
   var rootRect = root.getBoundingClientRect();
-  var rects = cellEls.map(function (el) { return el.getBoundingClientRect(); });
-  var areas = rects.map(function (r) { return r.width * r.height; });
-  var maxArea = Math.max.apply(null, areas);
+  var cells = [];
+  var running = false;
+  var halted = false;   /* 검수용으로 멈춘 상태 — GVHero.halt() */
 
-  var cells = cellEls.map(function (el, ci) {
-    var base = el.querySelector('img');
-    var baseId = base && base.getAttribute('data-photo') !== null ? parseInt(base.getAttribute('data-photo'), 10) : 0;
-    var isLarge = areas[ci] >= maxArea * 0.5;   /* 큰 칸에만 글자 들어간 사진 */
-    /* 왼쪽(글자 뒤) 칸은 어두워서 사진이 거의 안 보인다 → 사역 장면 사진은 피한다 */
-    var centerX = (rects[ci].left + rects[ci].width / 2 - rootRect.left) / (rootRect.width || 1);
-    var isDim = window.innerWidth > 900 && centerX < 0.42;
-    var pool = [];
-    HERO_PHOTOS.forEach(function (p, i) {
-      if (i === baseId) { pool.push(i); return; }
-      if (p.needsLarge && !isLarge) return;
-      if (isDim && p.priority) return;
-      pool.push(i);
+  function dropCanvases() {
+    Array.prototype.forEach.call(root.querySelectorAll('canvas.mosaic__tiles'), function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
     });
-    var layers = {};
-    if (base) {
-      base.classList.remove('is-top');
-      base.classList.add('is-active');
-      layers[baseId] = base;
-    }
-    return { el: el, pool: pool, layers: layers, cur: baseId, timer: null };
-  });
+  }
 
-  /* 사진 한 장을 그 칸에 올린다 (이미 있으면 그대로) — 처음 쓰일 때 받아 온다 */
+  /* 사진 한 장을 칸에 올린다 (이미 있으면 그대로) — 처음 쓰일 때 받아 온다 */
   function layerFor(cell, id) {
     if (cell.layers[id]) return cell.layers[id];
-    var p = HERO_PHOTOS[id];
+    var p = PHOTOS[id];
+    if (!p) return null;
     var img = document.createElement('img');
     img.decoding = 'async';
     img.alt = p.caption || '';
     img.setAttribute('data-photo', String(id));
-    img.sizes = Math.round(cell.el.getBoundingClientRect().width) + 'px';
-    img.srcset = p.srcset;
+    img.sizes = Math.round(cell.el.getBoundingClientRect().width || 320) + 'px';
+    if (p.srcset) img.srcset = p.srcset;
     img.src = p.src;
     cell.el.appendChild(img);
     cell.layers[id] = img;
     return img;
+  }
+
+  /* 칸마다 사진을 새로 깔고, 다음 사진 후보(pool)를 다시 계산한다 */
+  function initCells() {
+    dropCanvases();
+    var rects = cellEls.map(function (el) { return el.getBoundingClientRect(); });
+    var areas = rects.map(function (r) { return r.width * r.height; });
+    var maxArea = Math.max.apply(null, areas);
+    var usedScenes = {};
+
+    cells = cellEls.map(function (el, ci) {
+      Array.prototype.slice.call(el.querySelectorAll('img')).forEach(function (n) {
+        if (n.parentNode) n.parentNode.removeChild(n);
+      });
+      var cell = { el: el, pool: [], layers: {}, cur: 0, timer: null };
+
+      /* 처음 보여 줄 사진 — 앞 칸과 같은 장면은 피한다 */
+      var baseId = 0;
+      for (var i = 0; i < PHOTOS.length; i++) {
+        if (!usedScenes[PHOTOS[i].scene]) { baseId = i; break; }
+      }
+      usedScenes[PHOTOS[baseId].scene] = true;
+      cell.cur = baseId;
+      var base = layerFor(cell, baseId);
+      if (base) {
+        base.style.transition = 'none';
+        base.classList.add('is-active');
+      }
+
+      var isLarge = areas[ci] >= maxArea * 0.5;   /* 큰 칸에만 글자 들어간 사진 */
+      /* 왼쪽(글자 뒤) 칸은 어두워서 사진이 거의 안 보인다 → 사역 장면 사진은 피한다 */
+      var centerX = (rects[ci].left + rects[ci].width / 2 - rootRect.left) / (rootRect.width || 1);
+      var isDim = window.innerWidth > 900 && centerX < 0.42;
+      var pool = [];
+      PHOTOS.forEach(function (p, i) {
+        if (i === baseId) { pool.push(i); return; }
+        if (p.needsLarge && !isLarge) return;
+        if (isDim && p.priority) return;
+        pool.push(i);
+      });
+      if (pool.length < 2) pool = PHOTOS.map(function (p, i) { return i; });
+      cell.pool = pool;
+      return cell;
+    });
   }
 
   /* 다음 사진 고르기 — 다른 칸이 보여 주는 사진과 같은 장면의 사진은 피한다 */
@@ -1321,12 +1330,12 @@
     var pool = cell.pool;
     var n = pool.length;
     var start = pool.indexOf(cell.cur);
-    var curScene = HERO_PHOTOS[cell.cur].scene;
+    var curScene = (PHOTOS[cell.cur] || {}).scene;
     var k, id;
 
     for (k = 1; k <= n; k++) {
       id = pool[(start + k) % n];
-      if (!used[id] && HERO_PHOTOS[id].scene !== curScene) return id;
+      if (!used[id] && PHOTOS[id] && PHOTOS[id].scene !== curScene) return id;
     }
     for (k = 1; k <= n; k++) {
       id = pool[(start + k) % n];
@@ -1335,25 +1344,59 @@
     return pool[(start + 1) % n];
   }
 
+  /* 전환 엔진이 없을 때만 쓰는 예비 경로 — 옛 크로스페이드 */
+  function fallbackFade(cur, nxt) {
+    nxt.classList.add('is-top');
+    window.setTimeout(function () {
+      if (cur && cur !== nxt) {
+        cur.classList.remove('is-active');
+        cur.classList.remove('is-top');
+      }
+      nxt.classList.remove('is-top');
+      nxt.classList.add('is-active');
+    }, 960);
+  }
+
   function advance(cell) {
     var id = nextId(cell);
     var cur = cell.layers[cell.cur];
     var nxt = layerFor(cell, id);
+    if (!nxt) return;
     cell.cur = id;
 
     var started = false;
     function go() {
       if (started) return;
       started = true;
-      nxt.classList.add('is-top');
-      window.setTimeout(function () {
-        if (cur && cur !== nxt) {
-          cur.classList.remove('is-active');
-          cur.classList.remove('is-top');
+      /* 전환 엔진·구형 브라우저를 쓸 수 없으면 옛 경로 */
+      if (!window.Promise || !window.requestAnimationFrame || !FX) { fallbackFade(cur, nxt); return; }
+
+      /* 새 사진이 다 받아지고 그려질 준비가 되면 갈아 끼운다 */
+      var ready;
+      try {
+        ready = (nxt.decode ? nxt.decode() : Promise.resolve()).catch(function () {});
+      } catch (e) { ready = Promise.resolve(); }
+      ready.then(function () {
+        if (MODE === 'fade') {
+          nxt.classList.remove('is-active');
+          FX.crossFade(nxt, cur, FX.DURATION.fade);
+          return;
         }
-        nxt.classList.remove('is-top');
-        nxt.classList.add('is-active');
-      }, FADE_MS + 60);
+        FX.reveal(cell.el, nxt, MODE, FX.DURATION[MODE] || FX.DURATION.mosaic).then(function (canvas) {
+          if (!canvas) { fallbackFade(cur, nxt); return; }
+          nxt.style.transition = 'none';          /* 조각 밑에서 곧바로 — 페이드 없음 */
+          nxt.style.zIndex = '2';                  /* 한 번 썼던 사진을 다시 쓸 때도 위에 오게 */
+          nxt.classList.add('is-active');
+          if (cur && cur !== nxt) {
+            cur.style.zIndex = '1';
+            cur.classList.remove('is-active');
+            cur.classList.remove('is-top');
+          }
+          if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        });
+      }, function () {
+        fallbackFade(cur, nxt);
+      });
     }
     if (nxt.complete && nxt.naturalWidth) go();
     else {
@@ -1363,10 +1406,8 @@
     }
 
     /* 다음 차례 사진을 미리 받아 둔다 (바뀔 때 기다리지 않게) */
-    window.setTimeout(function () { layerFor(cell, nextId(cell)); }, FADE_MS + 100);
+    window.setTimeout(function () { layerFor(cell, nextId(cell)); }, (FX ? (FX.DURATION[MODE] || 2800) : 2800) + 100);
   }
-
-  var running = false;
 
   function runCell(cell, delay) {
     window.clearTimeout(cell.timer);
@@ -1377,7 +1418,7 @@
   }
 
   function start() {
-    if (running) return;
+    if (halted || running || !cells.length) return;
     running = true;
     var stagger = Math.round(INTERVAL_MS / cells.length);   /* 칸마다 시차 */
     /* 첫 화면은 잠깐 그대로 두고(3초), 그 뒤부터 한 칸뿐씩 바뀐다 */
@@ -1393,6 +1434,33 @@
     });
   }
 
+  /* 사진 목록이 통째로 바뀌면(관리자 저장) 칸을 새로 깔고 다시 돌린다 */
+  function rebuild() {
+    var hidden = document.hidden;
+    stop();
+    initCells();
+    if (!hidden) start();
+  }
+
+  function sameList(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].src !== b[i].src || (a[i].caption || '') !== (b[i].caption || '')) return false;
+    }
+    return true;
+  }
+
+  /* 관리자 설정이 바뀌면 — 새로고침 없이 그 자리에서 적용 */
+  function applyState(d) {
+    if (!d) return;
+    if (d.transition) MODE = d.transition;
+    if (d.photos && d.photos.length && !sameList(d.photos, PHOTOS)) {
+      PHOTOS = d.photos.slice();
+      rebuild();
+    }
+  }
+  document.addEventListener('gvhero:update', function (e) { applyState(e.detail); });
+
   /* 화면 밖으로 나가거나 탭이 가려지면 멈춰서 배터리·CPU를 아낀다 */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop();
@@ -1407,6 +1475,8 @@
       });
     }, { threshold: 0 }).observe(root.closest('.hero') || root);
   }
+
+  initCells();
 
   /* 첫 사진이 다 받아진 뒤에 시작 (늦어도 2초 뒤) */
   var began = false;
@@ -1433,4 +1503,42 @@
     });
     window.setTimeout(begin, 2000);
   }
+
+  /* 관리자 설정을 뒤에서 받아 온다 (실패하면 기본 사진 그대로) */
+  if (STORE) STORE.load();
+
+  /* 검수·미리보기용 작은 창구 */
+  window.GVHero = {
+    mode: function (m) { if (m) MODE = m; return MODE; },
+    photos: function () { return PHOTOS; },
+    advance: function (i) { if (cells[i || 0]) advance(cells[i || 0]); },
+    nextAll: function () { cells.forEach(function (c) { advance(c); }); },
+    setPhotos: function (list) { if (list && list.length) { PHOTOS = list.slice(); rebuild(); } },
+    apply: function (d) { applyState(d); },
+    refresh: function () { if (STORE) STORE.load({ force: true }); },
+    stop: stop,
+    /* 검수용 — 자동 넘김을 완전히 멈춘다 */
+    halt: function () { halted = true; stop(); dropCanvases(); },
+    resume: function () { halted = false; start(); },
+    /* 검수용 — 한 전환을 t(0~1) 지점까지 그린 정지 장면 (photoId 를 주면 그 사진으로) */
+    still: function (mode, t, ci, photoId) {
+      var c = cells[ci || 0];
+      if (!c || !FX) return null;
+      var id = (typeof photoId === 'number') ? photoId : nextId(c);
+      var img = layerFor(c, id);
+      if (!img) return null;
+      var ready = (img.decode ? img.decode() : Promise.resolve()).catch(function () {});
+      return ready.then(function () {
+        if (mode === 'fade') {
+          var cur = c.layers[c.cur];
+          img.style.transition = 'opacity ' + FX.DURATION.fade + 'ms ease';
+          img.style.opacity = String(typeof t === 'number' ? t : 0.5);
+          img.style.zIndex = '2';
+          return { fade: true };
+        }
+        return FX.reveal(c.el, img, mode, FX.DURATION[mode], typeof t === 'number' ? t : 0.5);
+      });
+    },
+    dropTiles: dropCanvases
+  };
 })();

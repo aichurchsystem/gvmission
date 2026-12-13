@@ -745,6 +745,11 @@ ul, ol { padding: 0; list-style: none; }
   font-size: 10px; color: #7d8cab;
 }
 .footer__bottom p { line-height: 1.6; }
+.footer__admin {
+  margin-left: 6px; color: #8b9ab8; text-decoration: none;
+  border-bottom: 1px dotted rgba(139, 154, 184, .5); padding-bottom: 1px;
+}
+.footer__admin:hover { color: var(--lime); border-bottom-color: var(--lime); }
 
 /* ============================ 소식 상세 모달 ============================ */
 .modal {

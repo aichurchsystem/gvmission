@@ -5234,3 +5234,18 @@ a.topbar__label:hover { background-color: #f2f7ff; }
   .ph-book { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
   .ph-book .ph-book__tx strong { font-size: 14.5px; }
 }
+
+/* ==========================================================================
+   2026-12-13 히어로 사진 — 타일 모자이크 전환 (assets/app.js heroTileReveal)
+   사진을 바꿀 때 칸 위에 잠깐 얹히는 타일 캔버스. 새 사진 조각이 다 채워지면
+   아래 사진과 바뀌며 사라집니다. (크로스페이드 없음 → 깜빡임 없음)
+   ========================================================================== */
+.mosaic__cell > canvas.mosaic__tiles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+}
