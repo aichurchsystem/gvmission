@@ -12,6 +12,8 @@
    · goldenbell 컬렉션은 성경 골든벨 앱의 방 코드 자리지만, 앱은 코드로 된 문서만
      하나씩 읽고 목록을 훑지 않으므로 '_gvm_' 으로 시작하는 이 문서들과 부딪히지 않습니다.
    · 인터넷이 없거나 규칙에 막히면 기본 사진 + 저장된 마지막 설정으로 그대로 돕니다.
+   · 읽기는 규칙이 공개라 토큰 없이 하고, 저장은 관리자 Firebase 로그인(GVAdminAuth)의
+     idToken 으로만 합니다(2026-12-14 보안 정리 — 익명 가입 저장 경로 제거).
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,11 +25,8 @@
   var CFG_ID = '_gvm_hero_config';
   var PHOTO_PREFIX = '_gvm_hero_photo_';
   var DOC_ROOT = 'projects/' + PROJECT + '/databases/(default)/documents/' + COL + '/';
-  var SIGNUP = 'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + API_KEY;
-  var REFRESH = 'https://securetoken.googleapis.com/v1/token?key=' + API_KEY;
-
   var LS = 'gvm_hero_v1';          /* 마지막으로 받은 설정(깜빡임 방지) */
-  var LS_AUTH = 'gvm_hero_auth_v1';/* 익명 로그인 토큰 */
+  var LS_AUTH_OLD = 'gvm_hero_auth_v1'; /* 예전 익명 토큰 — 더 쓰지 않으므로 지운다 */
 
   /* 사이트에 원래 들어 있던 기본 사진 21장 — '기본 사진으로 초기화'가 되돌아가는 자리 */
   var DEFAULTS = [
@@ -131,41 +130,34 @@
     });
   }
 
-  /* ── 익명 로그인 (보안 규칙이 로그인한 사용자만 허용) ───── */
-  function readAuth() {
-    try { return JSON.parse(localStorage.getItem(LS_AUTH) || 'null'); } catch (e) { return null; }
+  /* ── 인증 ─────────────────────────────────────────────
+     · 읽기: 규칙이 allow read: true 라 토큰이 필요 없습니다.
+     · 쓰기: 관리자 화면에서 Firebase 계정으로 로그인한 토큰만 씁니다.
+       (예전처럼 익명 가입으로 토큰을 만들지 않습니다 — 규칙이 관리자 UID 만 허용) */
+  function adminAuth() {
+    return (typeof window !== 'undefined') ? window.GVAdminAuth : null;
   }
-  function writeAuth(a) {
-    try { localStorage.setItem(LS_AUTH, JSON.stringify(a)); } catch (e) {}
+  function notSignedIn() {
+    var e = new Error('관리자로 로그인해야 저장할 수 있습니다.');
+    e.code = 'not-signed-in';
+    return e;
   }
-  function signUp() {
-    return jfetch(SIGNUP, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ returnSecureToken: true })
-    }).then(function (j) {
-      var a = { idToken: j.idToken, refreshToken: j.refreshToken, exp: Date.now() + (Number(j.expiresIn) || 3600) * 1000 };
-      writeAuth(a);
-      return a.idToken;
+  function adminToken() {
+    var a = adminAuth();
+    if (!a || !a.signedIn || !a.signedIn()) return Promise.reject(notSignedIn());
+    return a.token().catch(function (err) {
+      var n = notSignedIn();
+      n.detail = err;
+      n.message = (err && err.message) || n.message;
+      return Promise.reject(n);
     });
   }
-  function renew(rt) {
-    return jfetch(REFRESH, {
-      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(rt)
-    }).then(function (j) {
-      var a = { idToken: j.id_token, refreshToken: j.refresh_token || rt, exp: Date.now() + (Number(j.expires_in) || 3600) * 1000 };
-      writeAuth(a);
-      return a.idToken;
-    });
+  function readToken() {
+    var a = adminAuth();
+    if (!a || !a.signedIn || !a.signedIn()) return Promise.resolve(null);
+    return a.token().catch(function () { return null; });
   }
-  function token() {
-    var a = readAuth();
-    if (a && a.idToken && a.exp > Date.now() + 60000) return Promise.resolve(a.idToken);
-    if (a && a.refreshToken) {
-      return renew(a.refreshToken).catch(function () { return signUp(); });
-    }
-    return signUp();
-  }
+  try { localStorage.removeItem(LS_AUTH_OLD); } catch (e) {}
 
   /* ── Firestore 읽기/쓰기 ─────────────────────────────── */
   function getDoc(id, tok) {
@@ -175,9 +167,11 @@
   function batchGet(ids, tok) {
     if (!ids.length) return Promise.resolve([]);
     var docs = ids.map(function (id) { return DOC_ROOT + id; });
+    var head = { 'Content-Type': 'application/json' };
+    if (tok) head.Authorization = 'Bearer ' + tok;   /* 읽기는 토큰 없이도 됩니다 */
     return jfetch(BASE + ':batchGet', {
       method: 'POST',
-      headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      headers: head,
       body: JSON.stringify({ documents: docs })
     }).then(function (rows) {
       var out = [];
@@ -270,7 +264,7 @@
   var loading = null;
   function load(opts) {
     if (loading && !(opts && opts.force)) return loading;
-    loading = token().then(function (tok) {
+    loading = readToken().then(function (tok) {
       return getDoc(CFG_ID, tok).then(function (doc) {
         if (!doc) return null;
         var cfg = doc.fields ? decFields(doc.fields) : doc;
@@ -318,7 +312,7 @@
   /* ── 저장(관리자) ───────────────────────────────────── */
   /* payload: { transition, photos: [{id, caption, url, data, w}] } */
   function save(payload) {
-    return token().then(function (tok) {
+    return adminToken().then(function (tok) {
       var stored = payload.photos.map(function (p) {
         return { id: p.id, caption: p.caption || '', url: p.url || '' };
       });

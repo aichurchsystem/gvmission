@@ -2,49 +2,23 @@
    (2026-12-13 목사님 지시: "관리자가 사진을 변경가능하게해줘 그리고 사진전환을
     선택하게해줘 모자이크, 세로빗금, 가로빗금, 서서히교환")
 
-   · 아이디는 'Church', 비밀번호는 해시로만 비교합니다(공개 화면에 그대로 적지 않음).
+   · 로그인은 Firebase 인증(이메일·비밀번호)으로 합니다 — 2026-12-14 보안 정리로
+     코드에 있던 비밀번호 해시 게이트를 없앴습니다.
    · 저장은 Firestore(goldenbell/_gvm_hero_config · _gvm_hero_photo_*)로 —
-     모든 방문자가 같은 사진과 전환 방식을 봅니다.
+     모든 방문자가 같은 사진과 전환 방식을 봅니다. 규칙이 관리자 UID 만 쓰기를 허용합니다.
 */
 (function () {
   'use strict';
 
-  var ADMIN_ID = 'Church';
-  var PW_SHA256 = '11e57441a9a243f82420a4f78f1755de676de60246758ff89234dfa2253fc63c';
-  var SESSION_KEY = 'gvm_admin_v1';
   var STORE = window.GVHeroStore;
   var FX = window.GVHeroFX;
+  var AUTH = window.GVAdminAuth;
 
   var editor = { transition: 'mosaic', photos: [] };
   var savedJson = '';
-  var failCount = 0;
-  var lockUntil = 0;
   var busy = false;
 
   var $ = function (id) { return document.getElementById(id); };
-
-  /* ── 해시 ─────────────────────────────────────────── */
-  function toHex(buf) {
-    var b = new Uint8Array(buf), s = '', i;
-    for (i = 0; i < b.length; i++) s += ('00' + b[i].toString(16)).slice(-2);
-    return s;
-  }
-  function sha256(text) {
-    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
-      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-        .then(toHex);
-    }
-    /* 아주 오래된 브라우저용 — crypto.subtle 이 없을 때만 쓰는 대체 계산 */
-    return Promise.resolve(fnv(text));
-  }
-  function fnv(s) {
-    var h1 = 0x811c9dc5, h2 = 0x01000193, i;
-    for (i = 0; i < s.length; i++) {
-      h1 ^= s.charCodeAt(i); h1 = (h1 * 0x01000193) >>> 0;
-      h2 = (h2 + s.charCodeAt(i) * (i + 7)) >>> 0;
-    }
-    return (h1.toString(16) + h2.toString(16)).padStart(16, '0') + '-fallback';
-  }
 
   /* ── 로그인 ───────────────────────────────────────── */
   var gate = $('gate'), adm = $('adm'), err = $('loginErr'), loginBtn = $('loginBtn');
@@ -52,47 +26,51 @@
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     err.hidden = true;
-    if (Date.now() < lockUntil) {
-      err.textContent = '잠시 뒤에 다시 시도해 주세요.';
-      err.hidden = false;
-      return;
-    }
     var id = $('loginId').value.trim();
     var pw = $('loginPw').value;
     if (!id || !pw) return;
+    if (!AUTH) {
+      err.textContent = '로그인 모듈을 불러오지 못했습니다. 새로고침해 주세요.';
+      err.hidden = false;
+      return;
+    }
     loginBtn.disabled = true;
-    sha256(pw).then(function (h) {
-      var ok = (id === ADMIN_ID) && (h === PW_SHA256 || h === fnv(pw));
+    loginBtn.textContent = '확인 중…';
+    AUTH.signIn(id, pw).then(function () {
       loginBtn.disabled = false;
-      if (ok) {
-        failCount = 0;
-        try { sessionStorage.setItem(SESSION_KEY, String(Date.now())); } catch (e2) {}
-        enter();
-      } else {
-        failCount += 1;
-        if (failCount >= 5) { lockUntil = Date.now() + 30000; failCount = 0; }
-        err.textContent = failCount >= 5 || Date.now() < lockUntil
-          ? '여러 번 틀렸습니다. 30초 뒤에 다시 시도해 주세요.'
-          : '아이디 또는 비밀번호가 맞지 않습니다.';
-        err.hidden = false;
-        $('loginPw').value = '';
-      }
+      loginBtn.textContent = '로그인';
+      $('loginPw').value = '';
+      enter();
+    }).catch(function (e2) {
+      loginBtn.disabled = false;
+      loginBtn.textContent = '로그인';
+      err.textContent = (e2 && e2.message) || '로그인하지 못했습니다.';
+      err.hidden = false;
+      $('loginPw').value = '';
     });
   });
 
   $('logoutBtn').addEventListener('click', function () {
-    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    if (AUTH) AUTH.signOut();
     location.reload();
   });
 
   function enter() {
     gate.hidden = true;
     adm.hidden = false;
+    if (AUTH) {
+      var u = AUTH.user();
+      if (u && u.email) {
+        var who = $('admUser');
+        if (who) who.textContent = u.email;
+      }
+    }
     boot();
   }
-  try {
-    if (sessionStorage.getItem(SESSION_KEY)) enter();
-  } catch (e) {}
+  /* 로그인해 둔 브라우저면 바로 들어간다(토큰은 저장할 때 자동으로 갱신) */
+  if (AUTH && AUTH.signedIn()) {
+    AUTH.token().then(enter).catch(function () { /* 만료 → 로그인 화면 그대로 */ });
+  }
 
   /* ── 처음 상태 ────────────────────────────────────── */
   function boot() {
@@ -447,6 +425,16 @@
       $('saveBtn').disabled = false;
       msg('저장하지 못했습니다 — ' + ((e && e.message) || '알 수 없는 오류'), 'err');
       renderStatus('err');
+      /* 로그인이 만료됐거나 남의 탭에서 나갔다면 로그인 화면으로 되돌린다 */
+      if (e && e.code === 'not-signed-in') {
+        setTimeout(function () {
+          if (AUTH) AUTH.signOut();
+          adm.hidden = true;
+          gate.hidden = false;
+          $('loginErr').textContent = '로그인이 만료되었습니다. 다시 로그인해 주세요.';
+          $('loginErr').hidden = false;
+        }, 1200);
+      }
     });
   });
 

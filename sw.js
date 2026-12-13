@@ -3,7 +3,7 @@
    gvmission.org 사이트 전체(scope: /)만 담당한다.
    화면은 항상 네트워크에서 먼저 받아 오고, 네트워크가 없을 때만 최근에 받아 둔 사본을 쓴다. */
 
-const CACHE = 'gv-youth-shell-v10';
+const CACHE = 'gv-youth-shell-v11';
 const SHELL = [
   './index.html',
   './assets/home-46.css',
