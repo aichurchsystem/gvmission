@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>목회를 돕는 AI 비서 ② — 준비 중</title>
+<style>
+  html,body{margin:0;height:100%;background:#FFFFFF;color:#111111}
+  body{display:flex;align-items:center;justify-content:center;
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  a{color:#111111;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<p>준비 중입니다</p>
+
+<!-- ============================================================
+     VIDEO_URL — 2편 영상이 게시되면 아래 VIDEO_URL 값 한 줄만 바꾸면 됩니다.
+     예:  var VIDEO_URL = "https://youtu.be/영상ID";
+     (비워 두면 위 「준비 중입니다」 화면 그대로입니다)
+     ============================================================ -->
+<script>
+  var VIDEO_URL = "";
+  if (/^https?:\/\//i.test(VIDEO_URL)) {
+    var m = document.createElement("meta");
+    m.httpEquiv = "refresh";
+    m.content = "0; url=" + VIDEO_URL;
+    document.head.appendChild(m);
+    var c = document.createElement("link");
+    c.rel = "canonical";
+    c.href = VIDEO_URL;
+    document.head.appendChild(c);
+    var p = document.querySelector("body p");
+    if (p) { p.innerHTML = '영상으로 이동합니다 · <a href="' + VIDEO_URL + '">바로 열기</a>'; }
+    location.replace(VIDEO_URL);
+  }
+</script>
+</body>
+</html>
