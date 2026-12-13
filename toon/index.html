@@ -89,6 +89,31 @@
 .tw-poster__lede{margin:0 0 14px;font-size:15px;line-height:1.8;color:rgba(226,232,240,.86);}
 .tw-poster__date{margin:0 0 20px;font-size:14px;letter-spacing:.08em;color:#cfae67;font-weight:600;}
 @media (max-width:560px){.tw-poster{padding:36px 0 4px;}.tw-poster__in{gap:24px;}.tw-poster__img{flex:0 0 230px;max-width:230px;}}
+
+/* ── 등장인물 사진 (2026-12-13) ────────────────────────────────── */
+/* 원화 인물시트에서 얼굴을 네모로 잘라 만든 사진(-face.jpg). 사진이 없으면 예전 글자 배지가 그대로 보인다. */
+.tw-person__face{position:relative;display:block;flex:0 0 auto;width:72px;height:72px;border-radius:0;overflow:hidden;
+  background:linear-gradient(150deg,#16336a,#0a1f44);box-shadow:0 0 0 1px rgba(12,31,68,.16),0 3px 10px rgba(12,31,68,.16);}
+.tw-person__face .tw-person__mono{width:100%;height:100%;border-radius:0;background:none;font-size:22px;}
+.tw-person__ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
+.tw-person__ph.is-off{display:none;}
+@media (max-width:640px){.tw-person__face{width:60px;height:60px;}.tw-person__face .tw-person__mono{font-size:18px;}}
+/* 화 제목이 배지에 밀려 잘리지 않게 두 줄까지 둔다 */
+.tw-ep__body h3{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+
+/* ── 표지 배경 (2026-12-13) ────────────────────────────────────── */
+/* 웹툰 표지(webtoon-poster-1225.jpg)를 페이지 배경으로 깐다. 원본은 그대로 두고 CSS에서만 다룬다.
+   글 읽기를 방해하지 않게 어두운 오버레이로 덮고, 모바일에서는 더 덮는다. */
+.tw-hero__bg{background-image:url(/assets/images/webtoon-poster-1225.jpg);background-position:center 26%;background-size:cover;background-repeat:no-repeat;}
+.tw-hero__veil{background:
+  linear-gradient(90deg,rgba(4,7,15,.96) 0%,rgba(4,7,15,.9) 32%,rgba(4,7,15,.58) 60%,rgba(4,7,15,.2) 100%),
+  linear-gradient(180deg,rgba(4,7,15,.6) 0%,rgba(4,7,15,.04) 38%,rgba(4,7,15,.72) 100%);}
+@media (max-width:760px){
+  .tw-hero__bg{background-position:center 30%;background-size:auto 188%;}
+  .tw-hero__veil{background:
+    linear-gradient(180deg,rgba(4,7,15,.93) 0%,rgba(4,7,15,.84) 18%,rgba(4,7,15,.58) 36%,rgba(4,7,15,.5) 58%,rgba(4,7,15,.82) 84%,rgba(4,7,15,.94) 100%),
+    linear-gradient(90deg,rgba(4,7,15,.6),rgba(4,7,15,.3));}
+}
 </style>
 </head>
 <body data-page="toon">
@@ -240,7 +265,7 @@
       웹툰 <span class="caret" aria-hidden="true"></span>
     </button>
     <div class="mobile-group__body">
-      <a href="/toon/" aria-current="page">빛을 삼킨 소년 <span class="dim">· 프롤로그 준비 중</span></a>
+      <a href="/toon/" aria-current="page">빛을 삼킨 소년 <span class="dim">· 프롤로그 12월 25일 오픈</span></a>
     </div>
   </div>
   <div class="mobile-group">
@@ -343,8 +368,8 @@
   <section class="tw-poster" id="poster" aria-labelledby="posterTitle">
     <div class="container">
       <div class="tw-poster__in">
-        <a class="tw-poster__img" href="assets/images/webtoon-poster-1225.jpg" target="_blank" rel="noopener">
-          <img src="assets/images/webtoon-poster-1225.jpg" width="720" height="1280" loading="lazy" decoding="async"
+        <a class="tw-poster__img" href="/assets/images/webtoon-poster-1225.jpg" target="_blank" rel="noopener">
+          <img src="/assets/images/webtoon-poster-1225.jpg" width="720" height="1280" loading="lazy" decoding="async"
                alt="웹툰 「빛을 삼킨 소년」 세로 포스터 — 2026년 12월 25일 공개, 매주 화·목, gvmission.org/toon" />
         </a>
         <div class="tw-poster__txt">
@@ -395,9 +420,10 @@
           </div>
           <div class="tw-soon">
             <div class="tw-soon__in">
-              <span class="tw-soon__tag">PROLOGUE · 12월 25일 공개</span>
-              <h2>이 화는 지금 그리고 있습니다</h2>
-              <p>만화를 보려면 브라우저의 자바스크립트를 켜 주세요.</p>
+              <span class="tw-soon__tag">PROLOGUE · 12월 25일 오픈</span>
+              <h2>12월 25일 오픈합니다</h2>
+              <p>이 화는 12월 25일(금) 00:00에 이 자리에 올라갑니다. 매주 화·목요일에 새 화가 올라갑니다.</p>
+              <p class="tw-soon__note">만화를 보려면 브라우저의 자바스크립트를 켜 주세요.</p>
             </div>
           </div>
         </noscript>
@@ -423,9 +449,9 @@
             <span class="tw-ep__no">프롤로그</span>
             <span class="tw-ep__body">
               <h3>잊혀진 왕관과 이어폰 너머의 속삭임</h3>
-              <span class="tw-ep__meta"><span>12월 25일 공개</span></span>
+              <span class="tw-ep__meta"><span>12월 25일 오픈</span></span>
             </span>
-            <span class="tw-badge tw-badge--soon">공개 예정</span>
+            <span class="tw-badge tw-badge--soon">12월 25일 오픈</span>
           </span>
         </div>
       </noscript>
@@ -471,28 +497,48 @@
           <h2>등장인물</h2>
           <div class="tw-people">
             <div class="tw-person">
-              <span class="tw-person__mono" aria-hidden="true">민</span>
+              <span class="tw-person__face">
+                <span class="tw-person__mono" aria-hidden="true">민</span>
+                <img class="tw-person__ph" src="/assets/images/toon-people/minho-face.jpg"
+                     width="320" height="320" alt="김민호" loading="lazy" decoding="async"
+                     onerror="this.classList.add('is-off')" />
+              </span>
               <div>
                 <h3>김민호 <span>고2</span></h3>
                 <p>낙인 이후 보이지 않던 세계가 보이기 시작한 아이. 믿음도 기도도 아직 서툽니다.</p>
               </div>
             </div>
             <div class="tw-person">
-              <span class="tw-person__mono" aria-hidden="true">재</span>
+              <span class="tw-person__face">
+                <span class="tw-person__mono" aria-hidden="true">재</span>
+                <img class="tw-person__ph" src="/assets/images/toon-people/jaewook-face.jpg"
+                     width="320" height="320" alt="강재욱" loading="lazy" decoding="async"
+                     onerror="this.classList.add('is-off')" />
+              </span>
               <div>
                 <h3>강재욱 <span>전학생</span></h3>
                 <p>낡은 가방에 성경책을 넣고 다니는 조용한 아이. 교실에서 가장 먼저 표적이 됩니다.</p>
               </div>
             </div>
             <div class="tw-person">
-              <span class="tw-person__mono" aria-hidden="true">수</span>
+              <span class="tw-person__face">
+                <span class="tw-person__mono" aria-hidden="true">수</span>
+                <img class="tw-person__ph" src="/assets/images/toon-people/sua-face.jpg"
+                     width="320" height="320" alt="이수아" loading="lazy" decoding="async"
+                     onerror="this.classList.add('is-off')" />
+              </span>
               <div>
                 <h3>이수아 <span>다른 학교</span></h3>
                 <p>민호가 마음을 두고 있는 친구. 민호가 무엇을 붙잡고 무엇을 놓을지 가르는 자리에 섭니다.</p>
               </div>
             </div>
             <div class="tw-person">
-              <span class="tw-person__mono" aria-hidden="true">강</span>
+              <span class="tw-person__face">
+                <span class="tw-person__mono" aria-hidden="true">강</span>
+                <img class="tw-person__ph" src="/assets/images/toon-people/doyoon-face.jpg"
+                     width="320" height="320" alt="강도윤 목사" loading="lazy" decoding="async"
+                     onerror="this.classList.add('is-off')" />
+              </span>
               <div>
                 <h3>강도윤 목사 <span>동산교회</span></h3>
                 <p>낡은 양복을 입은 개척교회 목사. 재욱의 아버지이며, 기도로 아이들을 세웁니다.</p>

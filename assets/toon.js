@@ -9,14 +9,16 @@
        id: 'ch01',                       // 주소에 붙는 이름 (?ep=ch01). 영문·숫자
        no: '제1화',                       // 화 번호 표기
        title: '금 간 교실과 첫 번째 균열',   // 화 제목
-       date: '2026-12-15',               // 올린 날
+       open: '2026-12-29',               // 공식 공개일 — 이 날짜로 화면 문구가 만들어진다
+       date: '2026-12-29',               // 올린 날
        images: [                         // 위에서 아래로 이어 붙일 컷들
          '/assets/toon/ch01/01.jpg',
          '/assets/toon/ch01/02.jpg'
        ]
      }
 
-   images 가 비어 있으면 화면에 '준비 중'이 나옵니다.
+   images 가 비어 있으면 그 화의 공개일로 '12월 25일 오픈합니다' 화면이 나옵니다.
+   문구는 open(없으면 date)에서 자동으로 만들어지므로 손으로 고치지 않습니다.
    컷은 폭 800px 기준으로 올리고, 파일 이름은 01.jpg, 02.jpg 처럼 번호 순서로.
    ========================================================================== */
 (function () {
@@ -31,8 +33,10 @@
     {
       id: 'prologue',
       no: '프롤로그',
+      tag: 'PROLOGUE',
       title: '잊혀진 왕관과 이어폰 너머의 속삭임',
-      date: '2026-12-08',
+      open: '2026-12-25',
+      date: '2026-12-25',
       images: [
         /* 컷이 나오면 이 자리에 경로를 채웁니다. 예:
            '/assets/toon/prologue-01/01.jpg',
@@ -68,6 +72,31 @@
 
   function isReady(ep) { return !!(ep.images && ep.images.length); }
 
+  /* ---------- 공개일에서 문구를 만든다 ---------- */
+  /* open:'2026-12-25' → '12월 25일' / '12월 25일(금)'
+     화가 늘어도 각 화의 공개일이 그대로 찍히도록 날짜에서 만듭니다. */
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function openParts(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d, w: WEEK[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] };
+  }
+
+  function openWhen(ep) { return ep.open || ep.date; }
+
+  function openLabel(ep) {            /* 2026-12-25 → 12월 25일 */
+    var o = openParts(openWhen(ep));
+    return o ? o.m + '월 ' + o.d + '일' : '';
+  }
+
+  function openLong(ep) {             /* 2026-12-25 → 12월 25일(금) */
+    var o = openParts(openWhen(ep));
+    return o ? o.m + '월 ' + o.d + '일(' + o.w + ')' : '';
+  }
+
   function currentId() {
     var q = new URLSearchParams(window.location.search).get('ep');
     for (var i = 0; i < EPISODES.length; i++) {
@@ -102,9 +131,13 @@
     var meta = el('div', 'tw-ephead__meta');
     meta.appendChild(el('span', '', SERIES.title));
     meta.appendChild(el('span', 'dotsep'));
-    meta.appendChild(el('span', '', fmtDate(ep.date)));
-    meta.appendChild(el('span', 'dotsep'));
-    meta.appendChild(el('span', '', isReady(ep) ? ep.images.length + '컷' : '컷 제작 중'));
+    if (isReady(ep)) {
+      meta.appendChild(el('span', '', fmtDate(ep.date)));
+      meta.appendChild(el('span', 'dotsep'));
+      meta.appendChild(el('span', '', ep.images.length + '컷'));
+    } else {
+      meta.appendChild(el('span', '', openLabel(ep) + ' 오픈'));
+    }
     head.appendChild(meta);
     view.appendChild(head);
 
@@ -148,13 +181,13 @@
     var bg = el('div', 'tw-soon__bg');
     box.appendChild(bg);
     var inn = el('div', 'tw-soon__in');
-    inn.appendChild(el('span', 'tw-soon__tag', 'PROLOGUE · 준비 중'));
-    inn.appendChild(el('h2', '', '이 화는 지금 그리고 있습니다'));
+    inn.appendChild(el('span', 'tw-soon__tag', (ep.tag || ep.no) + ' · ' + openLabel(ep) + ' 오픈'));
+    inn.appendChild(el('h2', '', openLabel(ep) + ' 오픈합니다'));
     var p = el('p', '', '');
-    p.innerHTML = '컷을 하나씩 그려 이 자리에 세로로 이어 붙입니다.<br />완성되면 위에서 아래로 내리며 읽으실 수 있습니다.';
+    p.innerHTML = '이 화는 ' + openLong(ep) + ' 00:00에 이 자리에 올라갑니다.<br />매주 화·목요일에 새 화가 올라갑니다.';
     inn.appendChild(p);
     inn.appendChild(el('div', 'tw-soon__rule'));
-    inn.appendChild(el('p', 'tw-soon__note', '프롤로그 완성 뒤 제1화부터 차례로 올라갑니다.'));
+    inn.appendChild(el('p', 'tw-soon__note', '올라오는 날 위에서 아래로 내리며 읽으실 수 있습니다.'));
     box.appendChild(inn);
     return box;
   }
@@ -191,13 +224,17 @@
       var bodyEl = el('span', 'tw-ep__body');
       bodyEl.appendChild(el('h3', '', ep.title));
       var m = el('span', 'tw-ep__meta');
-      m.appendChild(el('span', '', fmtDate(ep.date)));
-      m.appendChild(el('span', '', isReady(ep) ? ep.images.length + '컷' : '컷 제작 중'));
+      if (isReady(ep)) {
+        m.appendChild(el('span', '', fmtDate(ep.date)));
+        m.appendChild(el('span', '', ep.images.length + '컷'));
+      } else {
+        m.appendChild(el('span', '', openLong(ep) + ' 00:00'));
+      }
       bodyEl.appendChild(m);
       a.appendChild(bodyEl);
 
       a.appendChild(el('span', 'tw-badge ' + (isReady(ep) ? 'tw-badge--open' : 'tw-badge--soon'),
-        isReady(ep) ? '공개' : '준비 중'));
+        isReady(ep) ? '공개' : openLabel(ep) + ' 오픈'));
 
       a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
