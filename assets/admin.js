@@ -335,9 +335,11 @@
     e.target.value = '';
     msg('사진 ' + files.length + '장을 줄이는 중입니다…');
     var chain = Promise.resolve();
+    var small = 0;
     files.forEach(function (f) {
       chain = chain.then(function () {
         return compressFile(f).then(function (out) {
+          if (out.small) small++;
           editor.photos.push({ id: newId(), caption: '', url: '', data: out.data, w: out.w, h: out.h });
         });
       });
@@ -345,7 +347,7 @@
     chain.then(function () {
       renderPhotos();
       markDirty();
-      msg(files.length + '장을 더했습니다. 저장을 눌러야 홈에 적용됩니다.');
+      msg(files.length + '장을 더했습니다.' + (small ? ' 작은 사진 ' + small + '장은 흐릴 수 있습니다(권장 폭 1,400px).' : '') + ' 저장을 눌러야 홈에 적용됩니다.');
     }).catch(function (err2) { msg(err2.message || '사진을 읽지 못했습니다.', 'err'); });
   });
 
@@ -395,7 +397,7 @@
         if (ctx.imageSmoothingQuality) ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, w, h);
         URL.revokeObjectURL(url);
-        resolve({ data: c.toDataURL('image/jpeg', 0.80), w: w, h: h });
+        resolve({ data: c.toDataURL('image/jpeg', 0.80), w: w, h: h, small: (img.naturalWidth || 0) < 1000 });
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('사진을 읽지 못했습니다.')); };
       img.src = url;
