@@ -9,10 +9,10 @@
     var onScroll = function () {
       if (window.scrollY > 24) {
         hdr.classList.add('is-scrolled');
-        if (isHome) hdr.classList.add('is-solid');
+        hdr.classList.add('is-solid');
       } else {
         hdr.classList.remove('is-scrolled');
-        if (isHome) hdr.classList.remove('is-solid');
+        hdr.classList.remove('is-solid');
       }
     };
     onScroll();
@@ -46,11 +46,58 @@
     var numEl = hero.querySelector('.hero__num b');
     var idx = 0;
     var timer = null;
-    var DUR = 6500;
+    var DUR = 6500;          // 자동 전환 간격 (유지)
+    var FADE = 1100;         // 배경 크로스페이드 (CSS 1.1s와 맞춤)
+    var EXIT = 650;          // 문구가 나가는 시간 (0.55s + 여유)
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hideDelay = reduce ? 0 : FADE;
+    var exitDelay = reduce ? 0 : EXIT;
+
     function show(n) {
-      idx = (n + slides.length) % slides.length;
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-      copies.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+      var next = (n + slides.length) % slides.length;
+      if (next === idx && slides[idx].classList.contains('is-top')) {
+        restart();
+        return;
+      }
+      var prev = idx;
+      idx = next;
+
+      // 배경: 이전 사진은 그 아래에 그대로 둔 채 새 사진이 위에서 서서히 덮는다
+      slides.forEach(function (s, i) {
+        if (i === idx) {
+          clearTimeout(s._hideT);
+          s.classList.add('is-active', 'is-top');
+        } else {
+          s.classList.remove('is-top');
+          if (i === prev) {
+            s.classList.add('is-active');
+            clearTimeout(s._hideT);
+            s._hideT = setTimeout(function () {
+              if (!s.classList.contains('is-top')) s.classList.remove('is-active');
+            }, hideDelay);
+          } else {
+            s.classList.remove('is-active');
+          }
+        }
+      });
+
+      // 문구: 나가는 세트는 위로 살짝 오르며 사라지고, 새 세트는 줄별로 차례로 올라온다
+      copies.forEach(function (c, i) {
+        clearTimeout(c._t);
+        if (i === idx) {
+          c.classList.remove('is-leaving');
+          c.classList.add('is-active');
+        } else {
+          if (c.classList.contains('is-active')) {
+            c.classList.remove('is-active');
+            c.classList.add('is-leaving');
+            c._t = setTimeout(function () { c.classList.remove('is-leaving'); }, exitDelay);
+          } else {
+            c.classList.remove('is-leaving');
+          }
+        }
+      });
+
       dots.forEach(function (d, i) {
         d.classList.toggle('is-active', i === idx);
         d.setAttribute('aria-current', i === idx ? 'true' : 'false');
@@ -60,21 +107,45 @@
     }
     function restart() {
       if (timer) clearTimeout(timer);
-      timer = setTimeout(function () { show(idx + 1); }, DUR);
+      // 문구 등장(스태거 480ms + 0.95s)이 끝나기 전에는 넘어가지 않도록 간격을 보장한다
+      timer = setTimeout(function () { show(idx + 1); }, Math.max(DUR, reduce ? 0 : 2300));
     }
     dots.forEach(function (d, i) {
       d.addEventListener('click', function () { show(i); });
     });
-    var prev = hero.querySelector('.hero__prev');
-    var next = hero.querySelector('.hero__next');
-    if (prev) prev.addEventListener('click', function () { show(idx - 1); });
-    if (next) next.addEventListener('click', function () { show(idx + 1); });
+    var prevBtn = hero.querySelector('.hero__prev');
+    var nextBtn = hero.querySelector('.hero__next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { show(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { show(idx + 1); });
     // pause when tab hidden
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { if (timer) clearTimeout(timer); }
       else restart();
     });
-    show(0);
+    restart();
+  }
+
+
+  // ---- 신앙 문서 따라오는 배너 ----
+  var creedbar = document.getElementById('creedbar');
+  if (creedbar) {
+    var cTab = document.getElementById('creedbarTab');
+    var cClose = document.getElementById('creedbarClose');
+    try { if (window.localStorage.getItem('creedbarClosed') === '1') creedbar.style.display = 'none'; } catch (e) {}
+    if (cClose) cClose.addEventListener('click', function () {
+      creedbar.style.display = 'none';
+      try { window.localStorage.setItem('creedbarClosed', '1'); } catch (e) {}
+    });
+    if (cTab) cTab.addEventListener('click', function () {
+      var open = creedbar.classList.toggle('is-open');
+      cTab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && creedbar.classList.contains('is-open')) {
+        creedbar.classList.remove('is-open');
+        if (cTab) cTab.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   // ---- reveal on scroll ----

@@ -1,0 +1,23 @@
+rules_version = '2';
+/* 글로벌비전교회 홈페이지 — Cloud Storage(주보 파일) 보안 규칙
+ * 주보 파일 경로: churchSite/bulletins/…  · 누구나 읽기, 올리기는 관리자만(20MB 이하, PDF·이미지).
+ * Firebase 콘솔 → Storage → 규칙에 붙여 넣어 게시해야 적용됩니다. (아직 게시하지 않음)
+ */
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return /databases/(default)/documents/churchSiteUsers/$(request.auth.uid); }
+    function isAdmin() {
+      return signedIn()
+        && firestore.exists(userDoc())
+        && firestore.get(userDoc()).data.role in ['목사', '전도사', '강도사', '간사'];
+    }
+    match /churchSite/bulletins/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.size < 20 * 1024 * 1024
+        && (request.resource.contentType.matches('application/pdf') || request.resource.contentType.matches('image/.*'));
+      allow delete: if isAdmin();
+    }
+  }
+}

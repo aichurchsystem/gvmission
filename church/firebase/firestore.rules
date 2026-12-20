@@ -1,0 +1,72 @@
+rules_version = '2';
+/* 글로벌비전교회 홈페이지(gvmission.org/church/) — Firestore 보안 규칙
+ *
+ * 직분 판정(관리자)은 이 파일의 isAdmin() 한 곳과 assets/js/auth.js의 ADMIN_ROLES 한 곳뿐입니다.
+ *   관리자(글쓰기·수정·삭제·게시판 관리): 목사 · 전도사 · 강도사 · 간사
+ *   그 밖의 직분(장로·권사·집사·성도): 읽기만 — 아래 규칙이 모든 쓰기를 거부합니다.
+ *
+ * 이 규칙은 Firebase 콘솔(gd27-checkin 프로젝트 → Firestore → 규칙)에 붙여 넣어 게시해야 실제로 적용됩니다.
+ * (지금 저장소에 파일만 있고 콘솔에는 아직 게시하지 않았습니다.)
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return /databases/$(database)/documents/churchSiteUsers/$(request.auth.uid); }
+    function isAdmin() {
+      return signedIn()
+        && exists(userDoc())
+        && get(userDoc()).data.role in ['목사', '전도사', '강도사', '간사'];
+    }
+
+    /* 회원 정보 — 본인만 읽기(관리자는 볼 수 있음), 만들기는 가입한 본인만 */
+    match /churchSiteUsers/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'role', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 30
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 20
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role in ['목사', '전도사', '강도사', '간사', '장로', '권사', '집사', '성도'];
+      allow update: if signedIn()
+        && (request.auth.uid == uid || isAdmin())
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'role', 'createdAt']);
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    /* 교회 소식 게시판 — 누구나 읽기, 글쓰기·수정·삭제는 관리자만 */
+    match /churchSiteNews/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 10000
+        && request.resource.data.authorUid == request.auth.uid;
+      allow update: if isAdmin()
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 10000;
+      allow delete: if isAdmin();
+    }
+
+    /* 주보 게시판 — 최신 주보 한 부(latest)만 공개 읽기, 올리기는 관리자만 */
+    match /churchSiteBulletin/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && docId == 'latest';
+      allow delete: if false;
+    }
+
+    /* 지난 주보 보관함 — 관리자만 읽고 쓰기 */
+    match /churchSiteBulletinArchive/{id} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}
