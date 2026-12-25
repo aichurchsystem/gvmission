@@ -967,6 +967,13 @@
 <script src="assets/hero-store.js?v=20261214a"></script>
 <script src="assets/hero-engine.js?v=20261213a"></script>
 <script src="assets/app.js?v=20261213b"></script>
+<!-- OAuth 승인 코드 표시 (2026-12-26 유튜브 재승인용): 주소에 ?code= 가 있을 때만 이 상자를 띄운다 -->
+<div id="oauthCodeBox" style="display:none;position:fixed;inset:0;z-index:99999;background:#fff;padding:28px 22px;font-family:system-ui,sans-serif;">
+  <p style="font-size:16px;color:#444;margin:0 0 10px;">유튜브 승인 코드 — 아래 글자를 길게 눌러 복사해 채팅에 붙여 주세요</p>
+  <p id="oauthCodeText" style="font-size:13px;word-break:break-all;background:#f2f4f8;border:1px solid #d5dbe7;border-radius:10px;padding:14px;user-select:all;-webkit-user-select:all;line-height:1.6;"></p>
+  <button type="button" id="oauthCodeCopy" style="margin-top:14px;width:100%;padding:14px;font-size:16px;border:0;border-radius:10px;background:#0d1a38;color:#fff;">복사하기</button>
+</div>
+<script>(function(){var m=/[?&]code=([^&#]+)/.exec(location.search);if(!m)return;var c=decodeURIComponent(m[1]);document.getElementById('oauthCodeText').textContent=c;document.getElementById('oauthCodeBox').style.display='block';var btn=document.getElementById('oauthCodeCopy');btn.addEventListener('click',function(){if(navigator.clipboard){navigator.clipboard.writeText(c).then(function(){btn.textContent='복사됨';});}else{var r=document.createRange();r.selectNodeContents(document.getElementById('oauthCodeText'));var s=getSelection();s.removeAllRanges();s.addRange(r);}});})();</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}</script>
 </body>
 </html>
